@@ -65,6 +65,30 @@
         hash = "sha256-NaiNUQRCMf4zIwHXpiqoHj8sumL+vrRG4sHj4O928sY=";
         installPaths = "text_encoders";
       }
+      {
+        name = "qwen_image_vae.safetensors";
+        url = "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors";
+        hash = "sha256-pwWA8CE+Z5Z+6clfBbtADo+wgwfgF6kkvzRBIj4CPR8=";
+        installPaths = "vae";
+      }
+      {
+        name = "qwen_2.5_vl_7b_fp8_scaled.safetensors";
+        url = "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors";
+        hash = "sha256-y1Y22FKg6mqQdasb70lsDbeu8TwCNQVx44iuqVnFwLQ=";
+        installPaths = "text_encoders";
+      }
+      {
+        name = "qwen_image_fp8_e4m3fn.safetensors";
+        url = "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_fp8_e4m3fn.safetensors";
+        hash = "sha256-mHY6EncB62+1kJb3dCyzqn1k7VELn06ILYNR+BduPOM=";
+        installPaths = "diffusion_models";
+      }
+      {
+        name = "illustration-1.0-qwen-image.safetensors";
+        url = "https://huggingface.co/alvdansen/illustration-1.0-qwen-image/resolve/main/illustration-1.0-qwen-image.safetensors";
+        hash = "sha256-oZaz8TMh7f4Rb4ttDBkfQBLavUv4MGAQmqUv//Ouqhw=";
+        installPaths = "loras";
+      }
     ];
   };
 }
