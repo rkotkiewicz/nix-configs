@@ -20,6 +20,7 @@ in
     ./direnv.nix
     ./ai.nix
 #    ./comfyui.nix
+    ./karakeep.nix
 
     ../../common/locale.nix
     ../../common/sops.nix

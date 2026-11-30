@@ -13,6 +13,7 @@
         return-youtube-dislikes
         unpaywall
         plasma-integration
+        karakeep
       ];
 
       settings = {
