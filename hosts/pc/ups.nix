@@ -1,8 +1,4 @@
 {
-  inputs,
-  lib,
-  config,
-  pkgs,
   ...
 }:
 let
@@ -11,7 +7,6 @@ let
   password = "TODO";
 in
 {
-
   #    services.prometheus.exporters.nut.enable=true;
 
   power.ups = {

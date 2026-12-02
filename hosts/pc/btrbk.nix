@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ ... }: {
 
   # to reduce the size of btrbk snapshots, create btrfs subvolumes, e.g.
   # @home/<user>/.local/share/Steam
