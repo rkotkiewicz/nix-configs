@@ -11,6 +11,7 @@
     # ./nvim.nix
     ./firefox.nix
     ./texlive.nix
+    ./opencode.nix
 
     inputs.plasma-manager.homeModules.plasma-manager
     ./plasma.nix
