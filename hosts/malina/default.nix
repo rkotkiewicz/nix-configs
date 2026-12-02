@@ -26,6 +26,6 @@ in
     ./avahi.nix
     ./gc.nix
 
-    ./disable-docs.nix];
+    ./disable-docs.nix
+  ];
 }
-

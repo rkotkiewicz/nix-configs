@@ -1,11 +1,18 @@
-{ inputs, lib, config, pkgs, ... }:
+{
+  inputs,
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 let
   vid = "0463";
   pid = "FFFF";
   password = "TODO";
-in {
+in
+{
 
-#    services.prometheus.exporters.nut.enable=true;
+  #    services.prometheus.exporters.nut.enable=true;
 
   power.ups = {
     enable = true;
@@ -25,7 +32,6 @@ in {
     };
     maxStartDelay = 10;
   };
-
 
   users = {
     users.nut = {
@@ -65,25 +71,25 @@ in {
     upsdUsers = {
       # update upsmonConf MONITOR to match
       text = ''
-      [upsmon]
-        password = ${password}
-        upsmon master
+        [upsmon]
+          password = ${password}
+          upsmon master
       '';
       target = "nut/upsd.users";
       mode = "0440";
       group = "nut";
       user = "nut";
     };
-#        MINSUPPLIES 1
-#        SHUTDOWNCMD "shutdown -h 0"
-#        POLLFREQ 5
-#        POLLFREQALERT 5
-#        HOSTSYNC 15
-#        DEADTIME 15
-#        RBWARNTIME 43200
-#        NOCOMMWARNTIME 300
-#        FINALDELAY 5
-#        MONITOR cyberpower@localhost 1 upsmon ${password} master
+    #        MINSUPPLIES 1
+    #        SHUTDOWNCMD "shutdown -h 0"
+    #        POLLFREQ 5
+    #        POLLFREQALERT 5
+    #        HOSTSYNC 15
+    #        DEADTIME 15
+    #        RBWARNTIME 43200
+    #        NOCOMMWARNTIME 300
+    #        FINALDELAY 5
+    #        MONITOR cyberpower@localhost 1 upsmon ${password} master
     upsmonConf = {
       text = ''
         RUN_AS_USER nut

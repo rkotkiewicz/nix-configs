@@ -29,15 +29,17 @@
     };
   };
 
-
-
   systemd.services.zigbee2mqtt = {
     requires = [
       "mosquitto.service"
-      "network-online.target"];
-    after = [ "mosquitto.service" "network-online.target" ];
+      "network-online.target"
+    ];
+    after = [
+      "mosquitto.service"
+      "network-online.target"
+    ];
     serviceConfig = {
-        EnvironmentFile = [ config.sops.secrets.mosquitto_pass_env.path ];
+      EnvironmentFile = [ config.sops.secrets.mosquitto_pass_env.path ];
     };
   };
 }

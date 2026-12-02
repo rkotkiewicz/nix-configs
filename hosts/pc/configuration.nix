@@ -2,35 +2,39 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ inputs, lib, config, pkgs, ... }:
+{
+  inputs,
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 
 {
 
-
-    nixpkgs = {
-      # You can add overlays here
-      overlays = [
+  nixpkgs = {
+    # You can add overlays here
+    overlays = [
       (_: prev: {
-            openldap = prev.openldap.overrideAttrs {
-              doCheck = !prev.stdenv.hostPlatform.isi686;
-            };
-          })
-        # If you want to use overlays exported from other flakes:
-        # neovim-nightly-overlay.overlays.default
+        openldap = prev.openldap.overrideAttrs {
+          doCheck = !prev.stdenv.hostPlatform.isi686;
+        };
+      })
+      # If you want to use overlays exported from other flakes:
+      # neovim-nightly-overlay.overlays.default
 
-        # Or define it inline, for example:
-        # (final: prev: {
-        #   hi = final.hello.overrideAttrs (oldAttrs: {
-        #     patches = [ ./change-hello-to-hi.patch ];
-        #   });
-        # })
-      ];
-      config = {
-        allowUnfree = true;
-      };
+      # Or define it inline, for example:
+      # (final: prev: {
+      #   hi = final.hello.overrideAttrs (oldAttrs: {
+      #     patches = [ ./change-hello-to-hi.patch ];
+      #   });
+      # })
+    ];
+    config = {
+      allowUnfree = true;
     };
+  };
 
-  
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     binfmt.emulatedSystems = [ "aarch64-linux" ];
@@ -43,9 +47,14 @@
 
     supportedFilesystems = [ "ntfs" ];
 
-    kernelModules = [ "amdgpu" "nct6775" "snd_hda_intel" "snd_hda_codec_ca0132" ];
+    kernelModules = [
+      "amdgpu"
+      "nct6775"
+      "snd_hda_intel"
+      "snd_hda_codec_ca0132"
+    ];
 
-    initrd.kernelModules = ["amdgpu"];
+    initrd.kernelModules = [ "amdgpu" ];
 
     kernelParams = [
       "video=card0-DP-2:3440x1440@144"
@@ -56,10 +65,9 @@
 
   services.avahi.enable = true;
 
-  users.groups.plugdev = {};
+  users.groups.plugdev = { };
 
   services.fwupd.enable = true;
-
 
   hardware.firmware = [ pkgs.alsa-firmware ];
   hardware.cpu.amd.updateMicrocode = true;
@@ -71,8 +79,6 @@
     enable = true;
     drivers = [ pkgs.hplipWithPlugin ];
   };
-
-
 
   security.rtkit.enable = true;
 
@@ -88,7 +94,7 @@
   hardware.bluetooth.enable = false;
 
   programs.gamescope.enable = true;
- 
+
   environment.systemPackages = with pkgs; [
     compsize
     vdpauinfo
@@ -134,20 +140,25 @@
 
     settings = {
       # Enable flakes and new 'nix' command
-      experimental-features = ["nix-command" "flakes"];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
       # Deduplicate and optimize nix store
       auto-optimise-store = true;
       cores = 8;
 
       # Extra binary cache with better aarch64 coverage for niche packages
-      substituters = [ "https://cache.nixos.org/" "https://nix-community.cachix.org" ];
+      substituters = [
+        "https://cache.nixos.org/"
+        "https://nix-community.cachix.org"
+      ];
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       ];
     };
   };
-
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
@@ -158,4 +169,3 @@
   system.stateVersion = "23.05"; # Did you read the comment?
 
 }
-

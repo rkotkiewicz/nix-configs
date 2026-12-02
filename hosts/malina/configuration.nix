@@ -2,7 +2,12 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   boot.loader.generic-extlinux-compatible.enable = true;
@@ -18,7 +23,6 @@
   };
   boot.kernelPackages = pkgs.linuxPackages_6_12;
 
-
   hardware.enableRedistributableFirmware = true;
 
   networking.hostName = "malina";
@@ -29,8 +33,14 @@
 
   nix.settings = {
     download-buffer-size = 524288000; # 500 MiB
-    experimental-features = [ "nix-command" "flakes" ];
-    trusted-users = [ "root" "nixos" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    trusted-users = [
+      "root"
+      "nixos"
+    ];
   };
 
   environment.systemPackages = with pkgs; [
@@ -56,7 +66,13 @@
     services.sudo.rssh = true;
   };
 
-  networking.firewall.allowedTCPPorts = [ 8080 8123 8081 1883 3001 ];
+  networking.firewall.allowedTCPPorts = [
+    8080
+    8123
+    8081
+    1883
+    3001
+  ];
   networking.firewall.allowedUDPPorts = [ 8080 ];
 
   users.users.nixos = {
@@ -68,7 +84,12 @@
     ];
   };
 
-  swapDevices = [{ device = "/swapfile"; size = 1024; }];
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 1024;
+    }
+  ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

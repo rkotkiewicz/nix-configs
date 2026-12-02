@@ -1,7 +1,15 @@
 # This is your home-manager configuration file
 # Use this to configure your home environment (it replaces ~/.config/nixpkgs/home.nix)
 
-{ inputs, lib, config, pkgs, pkgs-stable, ... }: {
+{
+  inputs,
+  lib,
+  config,
+  pkgs,
+  pkgs-stable,
+  ...
+}:
+{
   # You can import other home-manager modules here
   imports = [
     # If you want to use home-manager modules from other flakes (such as nix-colors):
@@ -17,7 +25,6 @@
     ./plasma.nix
   ];
 
-
   home = {
     username = "radek";
     homeDirectory = "/home/radek";
@@ -25,78 +32,76 @@
 
   # Add stuff for your user as you see fit:
   # programs.neovim.enable = true;
-   home.packages = with pkgs; [
-     gradle
-     vial
-     chromium
-     neovim
-     smplayer
-     mpv
-     zoom-us
-     libreoffice-qt
-     lutris
-     faugus-launcher
-     fastfetch
-     ncdu
-     jetbrains.idea
-     krusader
-     wget
-     libva-utils
-     upscayl
-     heroic
-     phoronix-test-suite
-     protonup-qt
-     bottles
-     python3
-     pkgs-stable.calibre
-     discord
-     burpsuite
-     floorp-bin
-     kdePackages.ark
-     kdePackages.yakuake
-     kdePackages.kate
-     kdePackages.powerdevil
-     tlrc
-     p7zip
-     deluge
-     comma
-     easyeffects
-     solo2-cli
-     esphome
-     go-hass-agent
-     claude-code
-     lmstudio
-     rustdesk
-     ddrescue
-     testdisk
-     ntfs3g
-     fd
-     nixd
-     nixfmt
-   ];
-#
-#  systemd.user.services.go-hass-agent = {
-#    enabled = false;
-#    Unit = {
-#      Description = "Go Home Assistant Agent";
-#      After = [ "network-online.target" "graphical-session.target" ];
-#    };
-#    Service = {
-#      ExecStart = "${pkgs.go-hass-agent}/bin/go-hass-agent-amd64 run";
-#      Restart = "on-failure";
-#    };
-#    Install = {
-#      WantedBy = [ "graphical-session.target" ];
-#    };
-#
-#    serviceConfig = {
-#      Restart = "on-failure";
-#      RestartSec = "5s";
-#      TimeoutStopSec = "5s";
-#    };
-#  };
-
-
+  home.packages = with pkgs; [
+    gradle
+    vial
+    chromium
+    neovim
+    smplayer
+    mpv
+    zoom-us
+    libreoffice-qt
+    lutris
+    faugus-launcher
+    fastfetch
+    ncdu
+    jetbrains.idea
+    krusader
+    wget
+    libva-utils
+    upscayl
+    heroic
+    phoronix-test-suite
+    protonup-qt
+    bottles
+    python3
+    pkgs-stable.calibre
+    discord
+    burpsuite
+    floorp-bin
+    kdePackages.ark
+    kdePackages.yakuake
+    kdePackages.kate
+    kdePackages.powerdevil
+    tlrc
+    p7zip
+    deluge
+    comma
+    easyeffects
+    solo2-cli
+    esphome
+    go-hass-agent
+    claude-code
+    lmstudio
+    rustdesk
+    ddrescue
+    testdisk
+    ntfs3g
+    fd
+    nixd
+    nixfmt
+  ];
+  #
+  #  systemd.user.services.go-hass-agent = {
+  #    enabled = false;
+  #    Unit = {
+  #      Description = "Go Home Assistant Agent";
+  #      After = [ "network-online.target" "graphical-session.target" ];
+  #    };
+  #    Service = {
+  #      ExecStart = "${pkgs.go-hass-agent}/bin/go-hass-agent-amd64 run";
+  #      Restart = "on-failure";
+  #    };
+  #    Install = {
+  #      WantedBy = [ "graphical-session.target" ];
+  #    };
+  #
+  #    serviceConfig = {
+  #      Restart = "on-failure";
+  #      RestartSec = "5s";
+  #      TimeoutStopSec = "5s";
+  #    };
+  #  };
 
   programs.git = {
     enable = true;

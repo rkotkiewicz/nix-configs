@@ -1,8 +1,8 @@
 { inputs, pkgs-stable, ... }:
 let
-    hardwareModules = inputs.hardware.nixosModules;
-    sopsModules = inputs.sops-nix.nixosModules;
-    homeManagerModules = inputs.home-manager.nixosModules;
+  hardwareModules = inputs.hardware.nixosModules;
+  sopsModules = inputs.sops-nix.nixosModules;
+  homeManagerModules = inputs.home-manager.nixosModules;
 in
 {
   imports = [
@@ -10,21 +10,20 @@ in
     ./hardware-configuration.nix
     ./user.nix
     ./file-systems.nix
-#      ./btrbk.nix
+    #      ./btrbk.nix
     ./sound.nix
     ./shell.nix
     ./display-server.nix
     ./sshd.nix
     ./solokey2.nix
-#      ./ups.nix
+    #      ./ups.nix
     ./direnv.nix
     ./ai.nix
-#    ./comfyui.nix
+    #    ./comfyui.nix
     ./karakeep.nix
 
     ../../common/locale.nix
     ../../common/sops.nix
-
 
     hardwareModules.common-pc
     hardwareModules.common-pc-ssd
@@ -34,7 +33,8 @@ in
 
     sopsModules.sops
 
-    homeManagerModules.home-manager {
+    homeManagerModules.home-manager
+    {
       home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;

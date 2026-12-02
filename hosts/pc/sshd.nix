@@ -1,10 +1,16 @@
-{ inputs, lib, config, pkgs, ... }:
+{
+  inputs,
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 {
   services.openssh = {
     enable = true;
     # require public key authentication for better security
     settings.PasswordAuthentication = true;
-#    kbdInteractiveAuthentication = false;
+    #    kbdInteractiveAuthentication = false;
     #permitRootLogin = "yes";
   };
 }

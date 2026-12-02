@@ -1,4 +1,11 @@
-{ inputs, lib, config, pkgs, ... }: {
+{
+  inputs,
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
 
   services.pulseaudio.enable = false;
 
@@ -31,5 +38,3 @@
     };
   };
 }
-
-

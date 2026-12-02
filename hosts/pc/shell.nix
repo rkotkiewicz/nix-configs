@@ -1,4 +1,11 @@
-{ inputs, lib, config, pkgs, ... }: {
+{
+  inputs,
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
 
   console = {
     keyMap = "pl";
@@ -9,7 +16,10 @@
     autosuggestions.enable = true;
     ohMyZsh = {
       enable = true;
-      plugins = [ "git" "colored-man-pages" ];
+      plugins = [
+        "git"
+        "colored-man-pages"
+      ];
       theme = "afowler";
     };
   };

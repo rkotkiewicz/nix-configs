@@ -38,42 +38,55 @@
     };
   };
 
-  outputs = {self, nixpkgs, home-manager, hardware, sops-nix, deploy-rs, firefox-addons, plasma-manager, nixpkgs-stable, ... }@inputs: {
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      hardware,
+      sops-nix,
+      deploy-rs,
+      firefox-addons,
+      plasma-manager,
+      nixpkgs-stable,
+      ...
+    }@inputs:
+    {
 
-    nixosConfigurations = {
-      pc = nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs;
-          pkgs-stable = import nixpkgs-stable {
-            system = "x86_64-linux";
-            config.allowUnfree = true;
+      nixosConfigurations = {
+        pc = nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit inputs;
+            pkgs-stable = import nixpkgs-stable {
+              system = "x86_64-linux";
+              config.allowUnfree = true;
+            };
           };
+
+          system = "x86_64-linux";
+
+          modules = [ ./hosts/pc ];
         };
 
-        system = "x86_64-linux";
+        malina = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
 
-        modules = [ ./hosts/pc ];
+          system = "aarch64-linux";
+
+          modules = [ ./hosts/malina ];
+        };
       };
 
-      malina = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-
-        system = "aarch64-linux";
-
-        modules = [ ./hosts/malina ];
+      deploy.nodes.malina = {
+        hostname = "malina";
+        profiles.system = {
+          sshUser = "nixos";
+          user = "root";
+          sshOpts = [ "-A" ];
+          path = deploy-rs.lib.aarch64-linux.activate.nixos self.nixosConfigurations.malina;
+        };
       };
+
+      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
     };
-
-    deploy.nodes.malina = {
-      hostname = "malina";
-      profiles.system = {
-        sshUser = "nixos";
-        user = "root";
-        sshOpts = [ "-A" ];
-        path = deploy-rs.lib.aarch64-linux.activate.nixos self.nixosConfigurations.malina;
-      };
-    };
-
-    checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
-  };
 }
