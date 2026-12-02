@@ -70,6 +70,9 @@
      ddrescue
      testdisk
      ntfs3g
+     fd
+     nixd
+     nixfmt
    ];
 #
 #  systemd.user.services.go-hass-agent = {
