@@ -3,7 +3,8 @@
 {
   programs.opencode = {
     enable = true;
-    enableMcpIntegration = true;
+
+    extraPackages = [ pkgs.mcp-nixos ];
 
     settings = {
       policies = [
