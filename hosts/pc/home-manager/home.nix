@@ -4,7 +4,6 @@
 {
   inputs,
   pkgs,
-  pkgs-stable,
   ...
 }:
 {
@@ -53,7 +52,7 @@
     protonup-qt
     bottles
     python3
-    pkgs-stable.calibre
+    calibre
     discord
     burpsuite
     floorp-bin
