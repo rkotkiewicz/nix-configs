@@ -3,9 +3,7 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 {
-  config,
   pkgs,
-  lib,
   ...
 }:
 
@@ -73,7 +71,6 @@
     1883
     3001
   ];
-  networking.firewall.allowedUDPPorts = [ 8080 ];
 
   users.users.nixos = {
     isNormalUser = true;

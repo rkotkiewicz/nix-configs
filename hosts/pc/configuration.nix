@@ -72,7 +72,6 @@
   hardware.firmware = [ pkgs.alsa-firmware ];
   hardware.cpu.amd.updateMicrocode = true;
 
-  services.unclutter.enable = false;
   virtualisation.docker.enable = true;
   # Enable CUPS to print documents.
   services.printing = {
@@ -90,8 +89,6 @@
   programs.partition-manager.enable = true;
 
   services.acpid.enable = true;
-
-  hardware.bluetooth.enable = false;
 
   programs.gamescope.enable = true;
 
@@ -117,7 +114,6 @@
     amdgpu_top
     sops
     exfatprogs
-    exfat
     kdiskmark
   ];
 

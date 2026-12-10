@@ -40,7 +40,7 @@ in
     groups.nut = { };
   };
   services.udev.extraRules = ''
-    SUBSYSTEM=="usb", ATTRS{idVendor}=="${vid}", ATTRS{idProduct}=="${pid}", MODE="0664", GROU="nut"
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="${vid}", ATTRS{idProduct}=="${pid}", MODE="0664", GROUP="nut"
   '';
 
   systemd.services.upsd.serviceConfig = {

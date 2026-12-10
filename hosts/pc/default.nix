@@ -27,7 +27,6 @@ in
 
     hardwareModules.common-pc
     hardwareModules.common-pc-ssd
-    hardwareModules.common-cpu-amd
     hardwareModules.common-cpu-amd-pstate
     hardwareModules.common-gpu-amd
 
