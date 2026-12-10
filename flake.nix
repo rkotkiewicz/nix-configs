@@ -97,6 +97,8 @@
         };
       };
 
-      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
+      checks = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (
+        system: deploy-rs.lib.${system}.deployChecks self.deploy
+      );
     };
 }
