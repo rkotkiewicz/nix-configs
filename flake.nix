@@ -48,6 +48,23 @@
       plasma-manager,
       ...
     }@inputs:
+    let
+      malinaPkgs = import nixpkgs { system = "aarch64-linux"; };
+      # Use the nixpkgs deploy-rs binary with the input's lib so the aarch64
+      # activation binary is fetched from cache.nixos.org (deploy-rs README).
+      deployPkgs = import nixpkgs {
+        system = "aarch64-linux";
+        overlays = [
+          inputs.deploy-rs.overlays.default
+          (_final: prev: {
+            deploy-rs = {
+              inherit (malinaPkgs) deploy-rs;
+              lib = prev.deploy-rs.lib;
+            };
+          })
+        ];
+      };
+    in
     {
 
       nixosConfigurations = {
@@ -76,7 +93,7 @@
           sshUser = "nixos";
           user = "root";
           sshOpts = [ "-A" ];
-          path = deploy-rs.lib.aarch64-linux.activate.nixos self.nixosConfigurations.malina;
+          path = deployPkgs.deploy-rs.lib.activate.nixos self.nixosConfigurations.malina;
         };
       };
 
