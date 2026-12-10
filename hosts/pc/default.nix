@@ -1,4 +1,4 @@
-{ inputs, pkgs-stable, ... }:
+{ inputs, ... }:
 let
   hardwareModules = inputs.hardware.nixosModules;
   sopsModules = inputs.sops-nix.nixosModules;
@@ -38,7 +38,7 @@ in
       home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;
-        extraSpecialArgs = { inherit inputs pkgs-stable; };
+        extraSpecialArgs = { inherit inputs; };
         users.radek = {
           imports = [ ./home-manager/home.nix ];
         };
