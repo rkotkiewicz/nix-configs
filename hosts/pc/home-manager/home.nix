@@ -55,7 +55,6 @@
     calibre
     discord
     burpsuite
-    floorp-bin
     kdePackages.ark
     kdePackages.yakuake
     kdePackages.kate
