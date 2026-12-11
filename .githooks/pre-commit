@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+set -eu
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.nix')
+if [ -z "$files" ]; then
+  exit 0
+fi
+
+if ! command -v nixfmt >/dev/null 2>&1; then
+  echo "pre-commit: nixfmt is not in PATH" >&2
+  exit 1
+fi
+
+printf '%s\n' "$files" | xargs -r -d '\n' nixfmt --check
+
+if command -v deadnix >/dev/null 2>&1; then
+  printf '%s\n' "$files" | xargs -r -d '\n' deadnix --fail --no-lambda-pattern-names
+else
+  echo "pre-commit: deadnix is not in PATH, falling back to 'nix run'" >&2
+  printf '%s\n' "$files" | xargs -r -d '\n' nix run nixpkgs#deadnix -- --fail --no-lambda-pattern-names
+fi

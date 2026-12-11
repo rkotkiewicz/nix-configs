@@ -74,6 +74,7 @@
     ddrescue
     testdisk
     ntfs3g
+    deadnix
     fd
     nixd
     nixfmt
