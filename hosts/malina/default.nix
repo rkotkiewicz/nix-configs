@@ -2,7 +2,6 @@
 let
   hardwareModules = inputs.hardware.nixosModules;
   sopsModules = inputs.sops-nix.nixosModules;
-  homeManagerModules = inputs.home-manager.nixosModules;
 in
 {
   imports = [
@@ -22,7 +21,6 @@ in
     ./matter.nix
     ./mosquitto.nix
     ./podman.nix
-
     ./avahi.nix
     ./gc.nix
 
