@@ -21,6 +21,7 @@ in
     ./ai.nix
     #    ./comfyui.nix
     ./karakeep.nix
+    ./gc.nix
 
     ../../common/locale.nix
     ../../common/sops.nix

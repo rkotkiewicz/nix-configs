@@ -116,12 +116,6 @@
     kdiskmark
   ];
 
-  programs.nh = {
-    enable = true;
-    clean.enable = true;
-    clean.extraArgs = "--keep-since 7d --keep 5";
-    flake = "/home/radek/programowanie/nix-configs";
-  };
   programs.nix-ld.enable = true;
 
   nix = {
@@ -142,6 +136,9 @@
       # Deduplicate and optimize nix store
       auto-optimise-store = true;
       cores = 8;
+
+      # Keep build-time outputs so local rebuilds don't re-fetch them
+      keep-outputs = true;
 
       # Extra binary cache with better aarch64 coverage for niche packages
       substituters = [
