@@ -31,6 +31,11 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 - `services.ollama.syncModels = false` in `hosts/pc/ai.nix`: activation does not download models. `hosts/pc/karakeep.nix` expects `gemma4:12b` on the local Ollama.
 - OpenCode is declarative: `hosts/pc/home-manager/opencode.nix` (includes a deny policy for paths outside the workspace), project MCP server in `.opencode/opencode.jsonc`.
 
+## Style
+
+- Code comments in `.nix` files must be in English.
+- Do not add comments that merely restate the code; only comment on non-obvious intent, constraints, or workarounds.
+
 ## Docs
 
 - `README.md` — canonical commands.
