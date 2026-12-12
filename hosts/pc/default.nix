@@ -19,6 +19,7 @@ in
     #      ./ups.nix
     ./direnv.nix
     ./ai.nix
+    ./monitoring.nix
     #    ./comfyui.nix
     ./karakeep.nix
     ./gc.nix
@@ -26,6 +27,7 @@ in
     ../../common/locale.nix
     ../../common/nix.nix
     ../../common/sops.nix
+    ../../common/monitoring.nix
 
     hardwareModules.common-pc
     hardwareModules.common-pc-ssd
