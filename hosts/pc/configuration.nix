@@ -106,7 +106,6 @@
     xxd
     btop
     usbutils
-    age
     pam_u2f
     libfido2
     deploy-rs

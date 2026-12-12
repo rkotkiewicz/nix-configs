@@ -39,7 +39,6 @@
 
   environment.systemPackages = with pkgs; [
     git
-    age
     pam_ssh_agent_auth
     usbutils
   ];
