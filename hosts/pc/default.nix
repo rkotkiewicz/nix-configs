@@ -20,6 +20,7 @@ in
     ./direnv.nix
     ./ai.nix
     ./monitoring.nix
+    ./grafana.nix
     #    ./comfyui.nix
     ./karakeep.nix
     ./gc.nix

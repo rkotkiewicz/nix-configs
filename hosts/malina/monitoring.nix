@@ -1,5 +1,6 @@
 {
   monitoring.lokiRetention = "72h";
+  monitoring.lokiListenAddress = "0.0.0.0";
   services.prometheus.retentionTime = "3d";
   services.prometheus.extraFlags = [ "--storage.tsdb.retention.size=1GB" ];
 

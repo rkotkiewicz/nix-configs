@@ -6,8 +6,8 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 
 - `pc` — x86_64 desktop (`hosts/pc`), NixOS + Home Manager (`hosts/pc/home-manager`), Plasma, Ollama/ROCm on `127.0.0.1:11434`.
 - `malina` — aarch64 Raspberry Pi 3 server (`hosts/malina`), no Home Manager. Runs Home Assistant, Mosquitto, Zigbee2MQTT, Matter server (Podman), Uptime Kuma.
-- `flake.nix` imports only `./hosts/<host>`; each host's `default.nix` pulls in its feature modules. `common/` is shared by both hosts (locale, sops).
-- New service = new `hosts/<host>/*.nix` file plus an import in that host's `default.nix`.
+- `flake.nix` imports only `./hosts/<host>`; each host's `default.nix` pulls in its feature modules. `common/` is shared by both hosts (locale, sops, monitoring).
+- New service = new `hosts/<host>/*.nix` file (or `common/*.nix` if shared by both hosts) plus an import in the target host's `default.nix`.
 
 ## Commands
 
