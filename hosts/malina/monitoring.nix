@@ -1,6 +1,10 @@
 {
   monitoring.lokiRetention = "72h";
   services.prometheus.retentionTime = "3d";
+  services.prometheus.extraFlags = [ "--storage.tsdb.retention.size=1GB" ];
+
+  systemd.services.loki.serviceConfig.MemoryMax = "384M";
+  systemd.services.vector.serviceConfig.MemoryMax = "128M";
 
   # Allow monitoring access only from the PC.
   networking.firewall.extraInputRules = ''

@@ -1,8 +1,15 @@
 { config, lib, ... }:
 {
-  options.monitoring.lokiRetention = lib.mkOption {
-    type = lib.types.str;
-    description = "How long Loki retains logs.";
+  options.monitoring = {
+    lokiRetention = lib.mkOption {
+      type = lib.types.str;
+      description = "How long Loki retains logs.";
+    };
+    lokiListenAddress = lib.mkOption {
+      type = lib.types.str;
+      default = "0.0.0.0";
+      description = "Address Loki listens on.";
+    };
   };
 
   config = {
@@ -10,7 +17,10 @@
       enable = true;
       configuration = {
         auth_enabled = false;
-        server.http_listen_port = 3100;
+        server = {
+          http_listen_port = 3100;
+          http_listen_address = config.monitoring.lokiListenAddress;
+        };
         common = {
           path_prefix = "/var/lib/loki";
           replication_factor = 1;
@@ -35,7 +45,13 @@
             };
           }
         ];
-        limits_config.retention_period = config.monitoring.lokiRetention;
+        limits_config = {
+          retention_period = config.monitoring.lokiRetention;
+          ingestion_rate_mb = 8;
+          ingestion_burst_size_mb = 16;
+          per_stream_rate_limit = "5MB";
+          per_stream_rate_limit_burst = "15MB";
+        };
         compactor = {
           working_directory = "/var/lib/loki/compactor";
           retention_enabled = true;
@@ -48,6 +64,7 @@
       enable = true;
       journaldAccess = true;
       settings = {
+        data_dir = "/var/lib/vector";
         sources.journald = {
           type = "journald";
           current_boot_only = false;
@@ -58,7 +75,11 @@
           inputs = [ "journald" ];
           source = ''
             .host = get_hostname!()
-            .unit = ._SYSTEMD_UNIT
+            .unit = string(._SYSTEMD_UNIT) ?? "unknown"
+            .message = redact(string(.message) ?? "", filters: [
+              r'(?i)(password|passwd|token|secret|api[_-]?key)["\s:=]+\S+',
+              r'(?i)bearer\s+[a-z0-9._~+/=-]+',
+            ])
           '';
         };
         sinks.loki = {
@@ -92,6 +113,7 @@
 
     services.prometheus.exporters.node = {
       enable = true;
+      enabledCollectors = [ "systemd" ];
     };
   };
 }
