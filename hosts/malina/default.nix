@@ -10,6 +10,7 @@ in
     ./hardware-configuration.nix
 
     ../../common/locale.nix
+    ../../common/nix.nix
     ../../common/sops.nix
 
     hardwareModules.raspberry-pi-3

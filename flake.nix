@@ -97,6 +97,10 @@
         };
       };
 
+      formatter = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (
+        system: nixpkgs.legacyPackages.${system}.nixfmt-tree
+      );
+
       checks = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (
         system: deploy-rs.lib.${system}.deployChecks self.deploy
       );

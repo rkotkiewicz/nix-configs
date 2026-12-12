@@ -24,6 +24,7 @@ in
     ./gc.nix
 
     ../../common/locale.nix
+    ../../common/nix.nix
     ../../common/sops.nix
 
     hardwareModules.common-pc

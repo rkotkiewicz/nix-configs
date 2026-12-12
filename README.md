@@ -20,7 +20,14 @@ Enable the pre-commit hook once per clone:
 git config core.hooksPath .githooks
 ```
 
-It checks staged `.nix` files with `nixfmt` and `deadnix`; it does not evaluate the configuration. The full gate is still the build after commit; to evaluate both hosts without building:
+It checks staged `.nix` files with `nixfmt` and `deadnix`; it does not evaluate the configuration. Format the whole tree with the flake formatter (`nixfmt-tree`, respects `.gitignore`):
+
+```sh
+nix fmt            # rewrite files
+nix fmt -- --ci    # check only, fails on changes
+```
+
+The full gate is still the build after commit; to evaluate both hosts without building:
 
 ```sh
 nix flake check --no-build --all-systems
