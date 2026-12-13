@@ -42,7 +42,7 @@
     faugus-launcher
     fastfetch
     ncdu
-    jetbrains.idea
+    intellij-idea
     krusader
     wget
     libva-utils
