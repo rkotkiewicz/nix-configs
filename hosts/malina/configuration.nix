@@ -59,6 +59,9 @@
     services.sudo.rssh = true;
   };
 
+  # monitoring.nix uses firewall.extraInputRules, which requires the nftables backend.
+  networking.nftables.enable = true;
+
   networking.firewall.allowedTCPPorts = [
     8080
     8123
