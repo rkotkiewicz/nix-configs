@@ -29,7 +29,12 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 - `hosts/pc/shell.nix` is a NixOS module (zsh, keymap), not a dev shell.
 - Secrets are sops-encrypted in `secrets/secrets.yaml` (default file set in `common/sops.nix`, age key = host SSH host key). Edit only with `sops secrets/secrets.yaml`, declare `sops.secrets.<name>` in the consuming module, and never put plaintext secrets in the repo.
 - `services.ollama.syncModels = false` in `hosts/pc/ai.nix`: activation does not download models. `hosts/pc/karakeep.nix` expects `gemma4:12b` on the local Ollama.
-- OpenCode is declarative: `hosts/pc/home-manager/opencode.nix` (includes a deny policy for paths outside the workspace), project MCP server in `.opencode/opencode.jsonc`.
+- OpenCode is declarative: `hosts/pc/home-manager/opencode.nix` (includes a deny policy for paths outside the workspace), project MCP servers in `.opencode/opencode.jsonc`.
+
+## MCP Servers
+
+- Configured project-locally in `.opencode/opencode.jsonc`.
+- Includes `nixos` (via `mcp-nixos`) and 4 observability servers (`loki-pc`, `loki-malina`, `prometheus-pc`, `prometheus-malina`) powered by the Python script `.opencode/mcp/observability_mcp.py` querying local and remote (`malina.lan`) Loki and Prometheus APIs.
 
 ## Style
 
