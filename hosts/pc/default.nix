@@ -18,7 +18,7 @@ in
     ./solokey2.nix
     #      ./ups.nix
     ./direnv.nix
-    ./ai.nix
+    ./llama-swap.nix
     ./monitoring.nix
     ./grafana.nix
     #    ./comfyui.nix
