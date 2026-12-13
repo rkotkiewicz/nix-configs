@@ -8,7 +8,7 @@
       },
       "loki-pc": {
         "type": "local",
-        "command": ["python3", ".opencode/mcp/observability_mcp.py"],
+        "command": [".opencode/mcp/observability_mcp.py"],
         "cwd": ".",
         "environment": {
           "MONITORING_SERVICE": "loki",
@@ -18,7 +18,7 @@
       },
       "loki-malina": {
         "type": "local",
-        "command": ["python3", ".opencode/mcp/observability_mcp.py"],
+        "command": [".opencode/mcp/observability_mcp.py"],
         "cwd": ".",
         "environment": {
           "MONITORING_SERVICE": "loki",
@@ -28,7 +28,7 @@
       },
       "prometheus-pc": {
         "type": "local",
-        "command": ["python3", ".opencode/mcp/observability_mcp.py"],
+        "command": [".opencode/mcp/observability_mcp.py"],
         "cwd": ".",
         "environment": {
           "MONITORING_SERVICE": "prometheus",
@@ -38,7 +38,7 @@
       },
       "prometheus-malina": {
         "type": "local",
-        "command": ["python3", ".opencode/mcp/observability_mcp.py"],
+        "command": [".opencode/mcp/observability_mcp.py"],
         "cwd": ".",
         "environment": {
           "MONITORING_SERVICE": "prometheus",
