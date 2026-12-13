@@ -10,6 +10,8 @@
       "qwen3:8b"
       "huihui_ai/Qwen3.8-abliterated:27b"
       "gemma4:12b"
+      "qwen4:35b-a3b-q4_K_M"
+      "qwen4:35b-a3b-q8_0"
     ];
 
     environmentVariables = {
