@@ -40,12 +40,7 @@
     {
       self,
       nixpkgs,
-      home-manager,
-      hardware,
-      sops-nix,
       deploy-rs,
-      firefox-addons,
-      plasma-manager,
       ...
     }@inputs:
     let

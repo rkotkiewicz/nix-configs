@@ -14,7 +14,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 - Apply the PC config: `nh os switch .#pc`
 - Deploy malina (deploy-rs over SSH, activates as root): `deploy .#malina`. It builds locally, i.e. aarch64 through binfmt emulation.
 - Eval both hosts and deploy checks without building: `nix flake check --no-build --all-systems` (plain `--no-build` skips aarch64 deploy checks).
-- Fast pre-commit check (staged `.nix` files, formatting and unused bindings only): `nixfmt --check` and `deadnix --fail --no-lambda-pattern-names` via `.githooks/pre-commit`; enable once with `git config core.hooksPath .githooks`. Whole-tree formatter: `nix fmt` (check: `nix fmt -- --ci`).
+- Fast pre-commit check (staged `.nix` files, formatting and unused bindings only): `nixfmt --check` and `deadnix --fail` via `.githooks/pre-commit` (generated `hardware-configuration.nix` files are excluded); enable once with `git config core.hooksPath .githooks`. Whole-tree formatter: `nix fmt` (check: `nix fmt -- --ci`).
 - Pre-build survey of what would compile: `nix build .#nixosConfigurations.malina.config.system.build.toplevel --dry-run`
 - Local malina build used by the README: `nix build .#nixosConfigurations.malina.config.system.build.toplevel --out-link .last-build-malina`
 - Update inputs: `nix flake update --commit-lock-file` (its own `flake.lock: Update` commit). Commit messages are short and lowercase (`add tools`, `fix formatting`).

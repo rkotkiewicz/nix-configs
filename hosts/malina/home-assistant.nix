@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 {
   sops.secrets.homeassistant = {
     path = "/var/lib/hass/secrets.yaml";

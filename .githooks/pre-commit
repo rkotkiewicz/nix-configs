@@ -13,9 +13,15 @@ fi
 
 printf '%s\n' "$files" | xargs -r -d '\n' nixfmt --check
 
-if command -v deadnix >/dev/null 2>&1; then
-  printf '%s\n' "$files" | xargs -r -d '\n' deadnix --fail --no-lambda-pattern-names
-else
-  echo "pre-commit: deadnix is not in PATH, falling back to 'nix run'" >&2
-  printf '%s\n' "$files" | xargs -r -d '\n' nix run nixpkgs#deadnix -- --fail --no-lambda-pattern-names
+# Generated files are skipped: nixos-generate-config emits module signatures
+# with unused args and they must not be hand-edited.
+deadnix_files=$(printf '%s\n' "$files" | grep -v 'hardware-configuration\.nix$' || true)
+
+if [ -n "$deadnix_files" ]; then
+  if command -v deadnix >/dev/null 2>&1; then
+    printf '%s\n' "$deadnix_files" | xargs -r -d '\n' deadnix --fail
+  else
+    echo "pre-commit: deadnix is not in PATH, falling back to 'nix run'" >&2
+    printf '%s\n' "$deadnix_files" | xargs -r -d '\n' nix run nixpkgs#deadnix -- --fail
+  fi
 fi
