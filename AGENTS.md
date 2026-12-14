@@ -4,7 +4,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 
 ## Layout
 
-- `pc` — x86_64 desktop (`hosts/pc`), NixOS + Home Manager (`hosts/pc/home-manager`), Plasma, Ollama/ROCm on `127.0.0.1:11434`.
+- `pc` — x86_64 desktop (`hosts/pc`), NixOS + Home Manager (`hosts/pc/home-manager`), Plasma, llama-swap (llama.cpp + ROCm) on `127.0.0.1:9292`.
 - `malina` — aarch64 Raspberry Pi 3 server (`hosts/malina`), no Home Manager. Runs Home Assistant, Mosquitto, Zigbee2MQTT, Matter server (Podman), Uptime Kuma.
 - `flake.nix` imports only `./hosts/<host>`; each host's `default.nix` pulls in its feature modules. `common/` is shared by both hosts (locale, sops, monitoring).
 - New service = new `hosts/<host>/*.nix` file (or `common/*.nix` if shared by both hosts) plus an import in the target host's `default.nix`.
@@ -28,7 +28,8 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 - `hosts/pc/default.nix` keeps `btrbk.nix`, `ups.nix`, and `comfyui.nix` commented out on purpose; don't delete them as unused.
 - `hosts/pc/shell.nix` is a NixOS module (zsh, keymap), not a dev shell.
 - Secrets are sops-encrypted in `secrets/secrets.yaml` (default file set in `common/sops.nix`, age key = host SSH host key). Edit only with `sops secrets/secrets.yaml`, declare `sops.secrets.<name>` in the consuming module, and never put plaintext secrets in the repo.
-- `services.ollama.syncModels = false` in `hosts/pc/ai.nix`: activation does not download models. `hosts/pc/karakeep.nix` expects `gemma4:12b` on the local Ollama.
+- `hosts/pc/llama-swap.nix` serves GGUF models through llama.cpp/ROCm on `127.0.0.1:9292`; weights download on first request into `/var/cache/llama-swap`, never into the Nix store. `qwen4-35b` barely fits the 24 GiB card (19 GiB weights, engram table on CPU); raising `--ctx-size` above 32k, re-enabling `mmproj`, or dropping the GTT headroom has already caused a system-wide OOM.
+- `hosts/pc/karakeep.nix` still points at the removed Ollama (`127.0.0.1:11434`, `gemma4:12b`), so its auto-tagging and summaries are dead until it gets a new backend.
 - OpenCode is declarative: `hosts/pc/home-manager/opencode.nix` (includes a deny policy for paths outside the workspace), project MCP servers in `.opencode/opencode.jsonc`.
 
 ## MCP Servers
