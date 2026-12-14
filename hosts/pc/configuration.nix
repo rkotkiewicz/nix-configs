@@ -82,6 +82,8 @@
   security.rtkit.enable = true;
 
   programs.corectrl.enable = true;
+  programs.ccache.enable = true;
+  nix.settings.extra-sandbox-paths = [ config.programs.ccache.cacheDir ];
   hardware.amdgpu.overdrive.enable = true;
   services.lact.enable = true;
 
@@ -129,7 +131,6 @@
     settings = {
       # Deduplicate and optimize nix store
       auto-optimise-store = true;
-      cores = 8;
 
       # Keep build-time outputs so local rebuilds don't re-fetch them
       keep-outputs = true;
