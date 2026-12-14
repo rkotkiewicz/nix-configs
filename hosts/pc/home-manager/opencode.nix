@@ -33,6 +33,9 @@
             "qwen3-8b-bf16" = {
               name = "Qwen3 8B (BF16)";
             };
+            "qwen3-8b-bf16-4k" = {
+              name = "Qwen3 8B (BF16 4K Batch)";
+            };
           };
         };
       };
