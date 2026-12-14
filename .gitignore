@@ -1,3 +1,4 @@
 .idea
 .last-build-*
 /local-notes/
+__pycache__/
