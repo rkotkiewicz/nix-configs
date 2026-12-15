@@ -1,39 +1,15 @@
 # nix-configs
-My nixos, home-manager and nix flakes configurations.
 
+Declarative NixOS and Home Manager configuration managed via Nix Flakes for two distinct hosts.
 
-`nix flake update --commit-lock-file`
+## Repository Layout
 
-`nh os switch .#pc`
+- **`hosts/pc/`** — x86_64 desktop running NixOS + Home Manager, and KDE Plasma.
+  - **[`ai/`](./hosts/pc/ai/)** — Local LLM inference (`llama.cpp` + ROCm) and integrated AI services.
+- **`hosts/malina/`** — aarch64 Raspberry Pi 3 server running Home Assistant, Mosquitto, Zigbee2MQTT, Matter server (Podman), and Uptime Kuma.
+- **`common/`** — Shared configurations used across both hosts (system locale, sops-encrypted secrets, monitoring).
 
+## Quick Links
 
-`nix build .#nixosConfigurations.malina.config.system.build.toplevel --out-link .last-build-malina`
-
-`deploy .#malina`
-
-
-## Checks
-
-Enable the pre-commit hook once per clone:
-
-```sh
-git config core.hooksPath .githooks
-```
-
-It checks staged `.nix` files with `nixfmt` and `deadnix`; it does not evaluate the configuration. Format the whole tree with the flake formatter (`nixfmt-tree`, respects `.gitignore`):
-
-```sh
-nix fmt            # rewrite files
-nix fmt -- --ci    # check only, fails on changes
-```
-
-The full gate is still the build after commit; to evaluate both hosts without building:
-
-```sh
-nix flake check --no-build --all-systems
-```
-
-
-https://nixos.wiki/wiki/Overview_of_the_NixOS_Linux_distribution
-
-`nix-env --list-generations --profile /nix/var/nix/profiles/system`
+- **[BUILD.md](./BUILD.md)** — Build, deployment, and testing commands.
+- **[AGENTS.md](./AGENTS.md)** — Architectural guidelines and instructions for AI assistants.

@@ -18,11 +18,11 @@ in
     ./solokey2.nix
     #      ./ups.nix
     ./direnv.nix
-    ./llama-swap.nix
+    ./ai/llama-swap.nix
     ./monitoring.nix
     ./grafana.nix
-    #    ./comfyui.nix
-    ./karakeep.nix
+    #    ./ai/comfyui.nix
+    ./ai/karakeep.nix
     ./gc.nix
 
     ../../common/locale.nix
