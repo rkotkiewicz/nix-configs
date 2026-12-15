@@ -45,6 +45,8 @@
     };
     kernel.sysctl."kernel.sysrq" = 1;
 
+    zswap.enable = true;
+
     supportedFilesystems = [ "ntfs" ];
 
     kernelModules = [

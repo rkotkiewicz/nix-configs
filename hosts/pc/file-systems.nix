@@ -4,21 +4,24 @@
     "/".options = [
       "compress=zstd"
       "discard=async"
+      "noatime"
     ];
-    #    "/mnt/raw-nixos".options = [ "compress=zstd" "discard=async" ];
-    #    "/mnt/raw-backup".options = [ "compress=zstd" "discard=async" ];
+    #    "/mnt/raw-nixos".options = [ "compress=zstd" "discard=async" "noatime" ];
+    #    "/mnt/raw-backup".options = [ "compress=zstd" "discard=async" "noatime" ];
     "/home" = {
       options = [
         "compress=zstd"
         "discard=async"
+        "noatime"
       ];
       depends = [ "/" ];
     };
-    #    "/home/radek/Games".options = [ "compress=zstd" "discard=async" ];
+    #    "/home/radek/Games".options = [ "compress=zstd" "discard=async" "noatime" ];
     "/nix" = {
       options = [
         "compress=zstd"
         "discard=async"
+        "noatime"
       ];
       depends = [ "/" ];
     };
@@ -26,10 +29,19 @@
       options = [
         "compress=zstd"
         "discard=async"
+        "noatime"
       ];
       depends = [ "/" ];
     };
-    #    "/swap".options = [ "noatime" ];
+    "/swap" = {
+      options = [ "noatime" ];
+      depends = [ "/" ];
+    };
   };
-  #  swapDevices = [ { device = "/swap/swapfile"; } ];
+  swapDevices = [
+    {
+      device = "/swap/swapfile";
+      size = 16384;
+    }
+  ];
 }
