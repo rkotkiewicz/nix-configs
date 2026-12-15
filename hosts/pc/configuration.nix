@@ -82,7 +82,10 @@
   security.rtkit.enable = true;
 
   programs.corectrl.enable = true;
-  programs.ccache.enable = true;
+  programs.ccache = {
+    enable = true;
+    packageNames = [ "llama-cpp" ];
+  };
   nix.settings.extra-sandbox-paths = [ config.programs.ccache.cacheDir ];
   hardware.amdgpu.overdrive.enable = true;
   services.lact.enable = true;
