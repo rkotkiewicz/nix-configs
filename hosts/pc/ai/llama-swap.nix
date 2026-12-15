@@ -133,9 +133,9 @@ in
               "--ctx-size"
               "65536"
               "--cache-type-k"
-              "q8_0"
+              "q4_0"
               "--cache-type-v"
-              "q8_0"
+              "q4_0"
               "--temp"
               "1.0"
               "--top-p"
@@ -144,6 +144,9 @@ in
               "20"
               "--min-p"
               "0.0"
+              "--no-mmproj"
+              "--parallel"
+              "1"
             ];
           };
           aliases = [
