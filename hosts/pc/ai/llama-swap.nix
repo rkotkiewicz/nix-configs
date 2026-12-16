@@ -132,7 +132,7 @@ in
               "--gpu-layers"
               "40"
               "--ctx-size"
-              "131072"
+              "102400"
               "--cache-type-k"
               "q4_0"
               "--cache-type-v"
