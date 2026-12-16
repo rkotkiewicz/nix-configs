@@ -121,17 +121,18 @@ in
               "draft-mtp"
               "--spec-draft-n-max"
               "2"
-              # mmap makes the ROCm host-to-device copy of every tensor pathological:
-              # loading the 19 GiB GPU buffer from a file mapping burned 20+ min of CPU
-              # and never finished. Staging through pinned host buffers takes ~8 s.
               "--load-mode"
-              "none"
+              "mmap"
+              "--lazy-mode"
+              "on"
               "-ot"
               "per_layer_token_embd=CPU"
+              "--flash-attn"
+              "on"
               "--gpu-layers"
               "40"
               "--ctx-size"
-              "65536"
+              "131072"
               "--cache-type-k"
               "q4_0"
               "--cache-type-v"
