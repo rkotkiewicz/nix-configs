@@ -21,26 +21,23 @@
             apiKey = "not-needed";
           };
           models = {
-            "qwen4-35b" = {
-              name = "Qwen4 35B";
+            "qwen4-short" = {
+              name = "Qwen4 35B (IQ4_XS, 32k)";
+            };
+            "qwen4-long" = {
+              name = "Qwen4 35B (Q3_K_XL, 256k)";
+            };
+            "qwen3.8-27b" = {
+              name = "Qwen3.8 27B (coder, Q4_K_XL)";
             };
             "qwen3-8b" = {
               name = "Qwen3 8B (Q4)";
-            };
-            "qwen3-8b-q8" = {
-              name = "Qwen3 8B (Q8)";
-            };
-            "qwen3-8b-bf16" = {
-              name = "Qwen3 8B (BF16)";
-            };
-            "qwen3-8b-bf16-4k" = {
-              name = "Qwen3 8B (BF16 4K Batch)";
             };
           };
         };
       };
 
-      model = "llama-swap/qwen4-35b";
+      model = "llama-swap/qwen4-short";
 
       policies = [
         {
