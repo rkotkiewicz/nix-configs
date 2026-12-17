@@ -21,6 +21,9 @@
             apiKey = "not-needed";
           };
           models = {
+            "qwen4-citron" = {
+              name = "Qwen4 35B (citron, IQ3_XXS, 256k)";
+            };
             "qwen4-short" = {
               name = "Qwen4 35B (IQ4_XS, 32k)";
             };
