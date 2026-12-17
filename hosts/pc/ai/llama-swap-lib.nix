@@ -1,23 +1,7 @@
-{ lib, llama-server }:
+{ lib }:
 let
-  # Nix renders floats as "%f" ("1.000000"); llama.cpp logs and the previous
-  # config use the short form ("1.0", "0.95"), so trim the padding zeros.
-  num =
-    v:
-    if !builtins.isFloat v then
-      toString v
-    else
-      let
-        s = toString v;
-        integral = builtins.match "(.*)\\.0+" s;
-        trimmed = builtins.match "(.*[1-9])0+" s;
-      in
-      if integral != null then
-        "${builtins.head integral}.0"
-      else if trimmed != null then
-        builtins.head trimmed
-      else
-        s;
+  cmdLib = import ./cmd-lib.nix { inherit lib; };
+  inherit (cmdLib) num;
 
   # Models declare argument groups (plain values); renderGroup is the only
   # place that knows the llama.cpp flag syntax for them.
@@ -147,34 +131,5 @@ let
     ) (builtins.attrNames args);
 in
 {
-  # Weights come from the store (./llama-gguf.nix). For an ad-hoc model outside
-  # the curation, llama-server still accepts --hf-repo/--hf-file (runtime
-  # download to /var/cache/llama-swap) as a deliberate exception.
-  mkModelCmd =
-    {
-      model,
-      args ? { },
-      # One-off flags that are not worth a group; prefer extending renderGroup.
-      extraArgs ? [ ],
-    }:
-    lib.concatStringsSep " " (
-      [
-        llama-server
-        "--model"
-        (toString model.main)
-      ]
-      ++ lib.concatMap (shard: [
-        "--shard"
-        (toString shard)
-      ]) (model.shards or [ ])
-      ++ [
-        "--host"
-        "127.0.0.1"
-        "--port"
-        "\${PORT}"
-        "--no-ui"
-      ]
-      ++ argsToFlags args
-      ++ extraArgs
-    );
+  inherit argsToFlags;
 }
