@@ -5,11 +5,11 @@
   ...
 }:
 let
-  libSwap = import ./llama-swap-lib.nix { inherit lib; };
-  cmdLib = import ./cmd-lib.nix { inherit lib; };
+  flags = import ./flags.nix { inherit lib; };
+  cmdLib = import ../cmd-lib.nix { inherit lib; };
   llama-cpp = import ./llama-cpp.nix { inherit pkgs lib config; };
   llama-server = lib.getExe' llama-cpp "llama-server";
-  modelsRaw = import ./llama-swap-models.nix { inherit pkgs; };
+  modelsRaw = import ./models.nix { inherit pkgs; };
 
   models = lib.mapAttrs (_name: def: {
     cmd = cmdLib.toCmd [
@@ -29,7 +29,7 @@ let
         "\${PORT}"
         "--no-ui"
       ]
-      (libSwap.argsToFlags def.args)
+      (flags.argsToFlags def.args)
     ];
   }) modelsRaw;
 in

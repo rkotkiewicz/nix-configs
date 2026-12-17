@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  weights = import ./llama-gguf.nix { inherit pkgs; };
+  weights = import ./weights.nix { inherit pkgs; };
 
   # Repository defaults applied to all models unless explicitly overridden.
   defaultArgs = {

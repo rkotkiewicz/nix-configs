@@ -18,11 +18,9 @@ in
     ./solokey2.nix
     #      ./ups.nix
     ./direnv.nix
-    ./ai/llama-swap.nix
+    ./ai
     ./monitoring.nix
     ./grafana.nix
-    #    ./ai/comfyui.nix
-    ./ai/karakeep.nix
     ./gc.nix
 
     ../../common/locale.nix

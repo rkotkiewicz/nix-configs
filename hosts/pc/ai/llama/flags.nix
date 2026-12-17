@@ -1,6 +1,6 @@
 { lib }:
 let
-  cmdLib = import ./cmd-lib.nix { inherit lib; };
+  cmdLib = import ../cmd-lib.nix { inherit lib; };
   inherit (cmdLib) num;
 
   # Models declare argument groups (plain values); renderGroup is the only
