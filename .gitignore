@@ -1,4 +1,5 @@
 .idea
 .last-build-*
 /local-notes/
+/benchmarks/results/
 __pycache__/
