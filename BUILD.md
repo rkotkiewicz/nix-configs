@@ -52,5 +52,19 @@ Evaluate both hosts without building:
 nix flake check --no-build --all-systems
 ```
 
+## AI Benchmarking
+
+`ai-bench` runs `lm-eval` task suites through llama-swap. The full command
+cheatsheet (commands, suites, result format, runtimes) is in
+[`benchmarks/README.md`](benchmarks/README.md).
+
+Quick smoke test:
+
+```sh
+ai-bench tasks qwen3-8b --suite short --limit 5
+```
+
+Results are saved to `benchmarks/results/` (gitignored).
+
 ## Resources
 - [NixOS Wiki](https://nixos.wiki/wiki/Overview_of_the_NixOS_Linux_distribution)
