@@ -4,7 +4,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 
 ## Layout
 
-- `pc` — x86_64 desktop (`hosts/pc`), NixOS + Home Manager (`hosts/pc/home-manager`), Plasma, llama-swap (llama.cpp + ROCm) on `127.0.0.1:9292`.
+- `pc` — x86_64 desktop (`hosts/pc`), NixOS + Home Manager (`hosts/pc/home-manager`), Plasma, llama-swap on `127.0.0.1:9292` (llama.cpp + citron engines, ROCm).
 - `malina` — aarch64 Raspberry Pi 3 server (`hosts/malina`), no Home Manager. Runs Home Assistant, Mosquitto, Zigbee2MQTT, Matter server (Podman), Uptime Kuma.
 - `flake.nix` imports only `./hosts/<host>`; each host's `default.nix` pulls in its feature modules. `common/` is shared by both hosts (locale, sops, monitoring).
 - New service = new `hosts/<host>/*.nix` file (or `common/*.nix` if shared by both hosts) plus an import in the target host's `default.nix`.
@@ -28,8 +28,10 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 - `hosts/pc/default.nix` keeps `btrbk.nix` and `ups.nix` commented out, and `hosts/pc/ai/default.nix` keeps `comfyui/comfyui.nix` commented out, all on purpose; don't delete them as unused.
 - `hosts/pc/shell.nix` is a NixOS module (zsh, keymap), not a dev shell.
 - Secrets are sops-encrypted in `secrets/secrets.yaml` (default file set in `common/sops.nix`, age key = host SSH host key). Edit only with `sops secrets/secrets.yaml`, declare `sops.secrets.<name>` in the consuming module, and never put plaintext secrets in the repo.
-- `hosts/pc/ai/llama/llama-swap.nix` serves GGUF models through llama.cpp/ROCm on `127.0.0.1:9292`; weights download on first request into `/var/cache/llama-swap`, never into the Nix store. `qwen4-35b` barely fits the 24 GiB card (19 GiB weights, engram table on CPU); raising `--ctx-size` above 32k, re-enabling `mmproj`, or dropping the GTT headroom has already caused a system-wide OOM.
+- `hosts/pc/ai/llama-swap/llama-swap.nix` serves GGUF models on `127.0.0.1:9292` via two engines: llama.cpp (`llama-cpp/models.nix`) and citron (`citron/models.nix`, kazuho/citron v0.15.0, built from source). Weights are pinned in the Nix store (`weights.nix`: fetchurl + sha256), never downloaded at runtime.
+- Qwen4-35B-A3B barely fits the 24 GiB card (two shards; the shared ~10.7 GiB ngram/engram blob is the second). The OOMs of 2026-12-14/15 (`local-notes/oom-qwen4-2026-12-14.md`) were amdgpu GTT eviction at full VRAM; current mitigations: per-model ctx with KV quantization (`qwen4-short` 32k/q8_0, `qwen4-long`/`qwen4-citron` 256k/q4_0), 16 GiB swapfile + zswap (`c7e6029`). Raising ctx or re-enabling `mmproj` risks OOM again.
 - `hosts/pc/ai/karakeep/karakeep.nix` uses llama-swap's OpenAI endpoint (`127.0.0.1:9292/v1`, `qwen3-8b`) for auto-tagging and summaries.
+- `hosts/pc/ai/ai-bench/` provides the `ai-bench` CLI (lm-eval based, bundled NLTK data so it runs offline) for model benchmarking; imported in `hosts/pc/ai/default.nix`.
 - OpenCode is declarative: `hosts/pc/home-manager/opencode.nix` (includes a deny policy for paths outside the workspace), project MCP servers in `.opencode/opencode.jsonc`.
 
 ## MCP Servers
