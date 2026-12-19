@@ -13,11 +13,11 @@
       };
 
       providers = {
-        "llama-swap" = {
-          name = "Llama Swap (Local)";
+        "litellm" = {
+          name = "LiteLLM (Local)";
           package = "@ai-sdk/openai-compatible";
           settings = {
-            baseURL = "http://127.0.0.1:9292/v1";
+            baseURL = "http://127.0.0.1:4000/v1";
             apiKey = "not-needed";
           };
           models = {
@@ -40,7 +40,7 @@
         };
       };
 
-      model = "llama-swap/qwen4-short";
+      model = "litellm/qwen4-short";
 
       policies = [
         {
