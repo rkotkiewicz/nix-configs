@@ -27,19 +27,19 @@ ai-bench tasks --help
 ### Smoke test (5 prompts, not comparable)
 
 ```sh
-ai-bench tasks qwen3-8b --suite short --limit 5
+ai-bench tasks qwen3:8b:q4_k_m:llama.cpp --suite short --limit 5
 ```
 
 ### Full, comparable run
 
 ```sh
-ai-bench tasks qwen3-8b --suite short
+ai-bench tasks qwen3:8b:q4_k_m:llama.cpp --suite short
 ```
 
 ### Saving model responses
 
 ```sh
-ai-bench tasks qwen3-8b --suite short --limit 5 --log-samples
+ai-bench tasks qwen3:8b:q4_k_m:llama.cpp --suite short --limit 5 --log-samples
 ```
 
 `--log-samples` writes a `*.samples.jsonl` file next to the result with
@@ -48,8 +48,8 @@ prompts and responses per example — useful for analyzing failed instructions.
 ### Different results directory
 
 ```sh
-ai-bench tasks qwen3-8b --suite short --limit 5 --results-dir /tmp/ai-bench
-AI_BENCH_RESULTS_DIR=/tmp/ai-bench ai-bench tasks qwen3-8b --suite short --limit 5
+ai-bench tasks qwen3:8b:q4_k_m:llama.cpp --suite short --limit 5 --results-dir /tmp/ai-bench
+AI_BENCH_RESULTS_DIR=/tmp/ai-bench ai-bench tasks qwen3:8b:q4_k_m:llama.cpp --suite short --limit 5
 ```
 
 Directory resolution order: `--results-dir` → `AI_BENCH_RESULTS_DIR` →
@@ -59,8 +59,8 @@ Directory resolution order: `--results-dir` → `AI_BENCH_RESULTS_DIR` →
 ### Different endpoint / timeout
 
 ```sh
-ai-bench tasks qwen3-8b --suite short --api-base http://127.0.0.1:9292/v1
-ai-bench tasks qwen3-8b --suite short --timeout 3600
+ai-bench tasks qwen3:8b:q4_k_m:llama.cpp --suite short --api-base http://127.0.0.1:9292/v1
+ai-bench tasks qwen3:8b:q4_k_m:llama.cpp --suite short --timeout 3600
 ```
 
 ## Suites (`suites.py`)
@@ -86,7 +86,7 @@ runner needed.
 
 ## Runtime and comparability
 
-- Full IFEval on `qwen3-8b` (thinking off, Q4_K_M): ~35 minutes, 541 prompts.
+- Full IFEval on `qwen3:8b:q4_k_m:llama.cpp` (thinking off, Q4_K_M): ~35 minutes, 541 prompts.
 - `--limit N` is for smoke tests only; don't compare limited runs with full
   runs.
 - For a comparison with a model card to be meaningful, the protocol must

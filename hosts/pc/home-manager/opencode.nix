@@ -1,5 +1,7 @@
 { pkgs, lib, ... }:
-
+let
+  modelMeta = import ../ai/model-meta.nix { inherit lib; };
+in
 {
   programs.opencode = {
     enable = true;
@@ -20,27 +22,13 @@
             baseURL = "http://127.0.0.1:4000/v1";
             apiKey = "not-needed";
           };
-          models = {
-            "qwen4-citron" = {
-              name = "Qwen4 35B (citron, IQ3_XXS, 256k)";
-            };
-            "qwen4-short" = {
-              name = "Qwen4 35B (IQ4_XS, 32k)";
-            };
-            "qwen4-long" = {
-              name = "Qwen4 35B (Q3_K_XL, 256k)";
-            };
-            "qwen3.8-27b" = {
-              name = "Qwen3.8 27B (coder, Q4_K_XL)";
-            };
-            "qwen3-8b" = {
-              name = "Qwen3 8B (Q4)";
-            };
-          };
+          models = lib.mapAttrs (_: meta: {
+            name = meta.displayName;
+          }) modelMeta;
         };
       };
 
-      model = "litellm/qwen4-short";
+      model = "litellm/qwen4:35b:ud_iq4_xs:llama.cpp";
 
       policies = [
         {

@@ -226,7 +226,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     tasks.add_argument(
         "model",
-        help="model id served by llama-swap (e.g. qwen3-8b)",
+        help="model id served by llama-swap (e.g. qwen3:8b:q4_k_m:llama.cpp)",
     )
     tasks.add_argument(
         "--suite",

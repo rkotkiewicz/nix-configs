@@ -61,7 +61,7 @@ cheatsheet (commands, suites, result format, runtimes) is in
 Quick smoke test:
 
 ```sh
-ai-bench tasks qwen3-8b --suite short --limit 5
+ai-bench tasks qwen3:8b:q4_k_m:llama.cpp --suite short --limit 5
 ```
 
 Results are saved to `benchmarks/results/` (gitignored).

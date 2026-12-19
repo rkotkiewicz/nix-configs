@@ -9,7 +9,7 @@
       OPENAI_BASE_URL = "http://127.0.0.1:4000/v1";
       # Karakeep requires some key to enable inference; LiteLLM has no auth on loopback
       OPENAI_API_KEY = "not-needed";
-      INFERENCE_TEXT_MODEL = "qwen3-8b";
+      INFERENCE_TEXT_MODEL = "qwen3:8b:q4_k_m:llama.cpp";
       INFERENCE_CONTEXT_LENGTH = "32768";
       INFERENCE_ENABLE_AUTO_SUMMARIZATION = "true";
       INFERENCE_ENABLE_AUTO_TAGGING = "true";
