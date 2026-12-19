@@ -26,6 +26,7 @@ in
     ./podman.nix
     ./avahi.nix
     ./gc.nix
+    ../../common/smart.nix
 
     ./disable-docs.nix
   ];

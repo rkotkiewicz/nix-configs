@@ -18,6 +18,7 @@ in
     ./solokey2.nix
     #      ./ups.nix
     ./direnv.nix
+    ../../common/smart.nix
     ./ai
     ./monitoring.nix
     ./grafana.nix
