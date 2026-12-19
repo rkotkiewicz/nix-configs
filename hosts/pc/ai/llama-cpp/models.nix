@@ -7,7 +7,7 @@ let
   weights = import ../weights.nix { inherit pkgs; };
   flags = import ./flags.nix { inherit lib; };
   cmdLib = import ../cmd-lib.nix { inherit lib; };
-  llama-cpp = import ./llama-cpp.nix { inherit pkgs lib config; };
+  llama-cpp = import ./default.nix { inherit pkgs lib config; };
   llama-server = lib.getExe' llama-cpp "llama-server";
 
   # Repository defaults applied to all models unless explicitly overridden.
