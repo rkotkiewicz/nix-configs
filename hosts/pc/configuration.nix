@@ -20,6 +20,22 @@
           doCheck = !prev.stdenv.hostPlatform.isi686;
         };
       })
+      # Temporary: podman 5.8.0 tests assume lowercase percent-encoding;
+      # mirrors nixpkgs 31234f6, remove after updating nixpkgs.
+      (_: prev: {
+        pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+          (_: pythonPrev: {
+            podman = pythonPrev.podman.overridePythonAttrs (old: {
+              patches = (old.patches or [ ]) ++ [
+                (prev.fetchpatch {
+                  url = "https://github.com/containers/podman-py/commit/649e91b8fd462d2c1fce54c1d905d3b11c41f7af.patch";
+                  hash = "sha256-YC8hOE7z1SX7dqh71DkOk385H274Ws5trEyu6HofFGE=";
+                })
+              ];
+            });
+          })
+        ];
+      })
       # If you want to use overlays exported from other flakes:
       # neovim-nightly-overlay.overlays.default
 
