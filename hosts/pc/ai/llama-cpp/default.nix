@@ -8,17 +8,17 @@
   rocmGpuTargets = [ "gfx1100" ];
 }).overrideAttrs
   (old: {
-    version = "rdna-boosts-8e821c729";
+    version = "rdna-boosts-96585a55b-r679";
     src = pkgs.fetchFromGitHub {
       owner = "ggml-org";
       repo = "llama.cpp";
-      rev = "8e821c729";
-      hash = "sha256-BNCDc/h6B/Fa7Ghl0SeZwgvZN33rd2o8+wjdTUBkDrM=";
+      rev = "96585a55b";
+      hash = "sha256-XeB7mPlwEAcR1K6VL1Mxm9ELfjeCmSndbgrrgQwOaw4=";
     };
     patches = (old.patches or [ ]) ++ [
       (pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/stew675/llama-cpp-rdna-boosts/090bb2f/rdna-boosts-all.patch";
-        hash = "sha256-xEeGQc5scoyyoP2yefhhKHBeOAuoJDHaxucFmnvllTI=";
+        url = "https://raw.githubusercontent.com/stew675/llama-cpp-rdna-boosts/1f06d0e/rdna-boosts-all.patch";
+        hash = "sha256-/6+CSmjxYyfsjZAkSq3VflfoKQCVbCoDhsRJ6VVhLKs=";
       })
     ];
     nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.ccache ];
