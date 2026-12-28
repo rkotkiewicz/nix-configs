@@ -65,7 +65,9 @@
     comma
     easyeffects
     solo2-cli
-    esphome
+    # Temporarily disabled: platformio-core pins marshmallow 3.26.1, which
+    # needs flit_core<4 while nixpkgs has 4.2.0; re-enable after nixpkgs update.
+    # esphome
     go-hass-agent
     claude-code
     lmstudio
