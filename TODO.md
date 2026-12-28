@@ -9,3 +9,4 @@ once its workaround has been reverted; do not keep completed entries.
 - Remove the `opentelemetry-instrumentation-fastapi` disabled-tests overlay from `hosts/pc/configuration.nix` once nixpkgs includes `6c26ad9` (FastAPI 0.162 native OpenTelemetry spans).
 - Re-enable `deluge` in `hosts/pc/home-manager/home.nix` once nixpkgs includes `e608ea1` (deluge `pname` fixed for `pythonMetadataCheckPhase`).
 - Remove the `fastmcp` disabled-test overlay from `hosts/pc/configuration.nix` once nixpkgs fixes `mcp-nixos` / `fastmcp` (`NixOS/nixpkgs#607352`; mcp 1.30.0 added `OAuthClientInformationFull.issuer`).
+- Switch back from `libreoffice` to `libreoffice-qt` in `hosts/pc/home-manager/home.nix` once nixpkgs `libreoffice-qt` builds again (currently fails the `vcl_pdf_encryption` unit test on Hydra, so it is not in the binary cache).

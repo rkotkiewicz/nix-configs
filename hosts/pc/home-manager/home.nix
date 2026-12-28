@@ -37,7 +37,7 @@
     smplayer
     mpv
     zoom-us
-    libreoffice-qt
+    libreoffice
     lutris
     faugus-launcher
     fastfetch
