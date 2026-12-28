@@ -57,6 +57,17 @@
           })
         ];
       })
+      # Temporary: mcp 1.30.0 added OAuthClientInformationFull.issuer, breaking
+      # fastmcp 3.4.7's stored-client snapshot test; remove after updating nixpkgs.
+      (_: prev: {
+        pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+          (_: pythonPrev: {
+            fastmcp = pythonPrev.fastmcp.overridePythonAttrs (old: {
+              disabledTests = (old.disabledTests or [ ]) ++ [ "test_storage_data_structure" ];
+            });
+          })
+        ];
+      })
       # If you want to use overlays exported from other flakes:
       # neovim-nightly-overlay.overlays.default
 
