@@ -36,6 +36,27 @@
           })
         ];
       })
+      # Temporary: fastapi 0.162 emits native OpenTelemetry spans, breaking
+      # span-count tests; mirrors nixpkgs 6c26ad9, remove after updating nixpkgs.
+      (_: prev: {
+        pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+          (_: pythonPrev: {
+            opentelemetry-instrumentation-fastapi =
+              pythonPrev.opentelemetry-instrumentation-fastapi.overridePythonAttrs
+                (old: {
+                  disabledTestPaths = (old.disabledTestPaths or [ ]) ++ [
+                    "instrumentation/opentelemetry-instrumentation-fastapi/tests/test_fastapi_instrumentation.py::TestFastAPIManualInstrumentation::test_sub_app_fastapi_call"
+                    "instrumentation/opentelemetry-instrumentation-fastapi/tests/test_fastapi_instrumentation.py::TestFastAPIManualInstrumentation::test_uninstrument_app"
+                    "instrumentation/opentelemetry-instrumentation-fastapi/tests/test_fastapi_instrumentation.py::TestFastAPIManualInstrumentation::test_uninstrument_app_after_instrument"
+                    "instrumentation/opentelemetry-instrumentation-fastapi/tests/test_fastapi_instrumentation.py::TestFastAPIFallback::test_no_instrumentation"
+                    "instrumentation/opentelemetry-instrumentation-fastapi/tests/test_fastapi_instrumentation.py::TestFastAPIHostHeaderURL::test_sub_app_fastapi_call"
+                    "instrumentation/opentelemetry-instrumentation-fastapi/tests/test_fastapi_instrumentation.py::TestFastAPIHostHeaderURLNewSemconv::test_sub_app_fastapi_call"
+                    "instrumentation/opentelemetry-instrumentation-fastapi/tests/test_fastapi_instrumentation.py::TestFastAPIHostHeaderURLBothSemconv::test_sub_app_fastapi_call"
+                  ];
+                });
+          })
+        ];
+      })
       # If you want to use overlays exported from other flakes:
       # neovim-nightly-overlay.overlays.default
 
