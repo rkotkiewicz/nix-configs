@@ -18,7 +18,7 @@ let
     };
   };
 
-  models = lib.filterAttrs (_: model: model.qualifier == "citron") modelMeta;
+  models = lib.filterAttrs (_: model: model.engine == "citron") modelMeta;
 in
 lib.mapAttrs (
   name: meta:

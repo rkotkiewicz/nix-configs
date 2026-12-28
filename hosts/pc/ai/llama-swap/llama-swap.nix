@@ -15,12 +15,7 @@ let
     name = meta.displayName;
     description = "${meta.repo}:${meta.quant}";
     metadata = {
-      inherit (meta)
-        repo
-        quant
-        qualifier
-        roles
-        ;
+      inherit (meta) repo quant engine;
       inherit (meta.supports) tools reasoning;
     }
     // lib.optionalAttrs (meta ? kvCache) {

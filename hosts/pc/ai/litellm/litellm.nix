@@ -1,4 +1,7 @@
-{ lib, ... }:
+{
+  lib,
+  ...
+}:
 let
   modelMeta = import ../model-meta.nix { inherit lib; };
 
@@ -9,9 +12,8 @@ let
         max_input_tokens = meta.context;
         supports_function_calling = meta.supports.tools;
         supports_reasoning = meta.supports.reasoning;
-        roles = meta.roles;
         quant = meta.quant;
-        qualifier = meta.qualifier;
+        engine = meta.engine;
         description = meta.displayName;
       }
       // lib.optionalAttrs (meta ? kvCache) {

@@ -4,11 +4,9 @@ let
   profiles = [
     {
       name = "Qwen4:35B";
-      roles = [ "chat" ];
       repo = "unsloth/Qwen4-35B-A3B-GGUF";
       quant = "UD-IQ4_XS";
-      # Qualifier selects the local engine and becomes the last part of the model ID.
-      qualifier = "llama.cpp";
+      engine = "llama.cpp";
       context = 32768;
       kvCache = "q8_0";
       speculative = {
@@ -20,13 +18,11 @@ let
         reasoning = true;
       };
     }
-
     {
       name = "Qwen4:35B";
-      roles = [ ];
       repo = "unsloth/Qwen4-35B-A3B-GGUF";
       quant = "UD-Q3_K_XL";
-      qualifier = "llama.cpp";
+      engine = "llama.cpp";
       context = 262144;
       kvCache = "q4_0";
       speculative = {
@@ -38,13 +34,11 @@ let
         reasoning = true;
       };
     }
-
     {
       name = "Qwen4:35B";
-      roles = [ ];
       repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF";
       quant = "IQ3_XXS";
-      qualifier = "llama.cpp";
+      engine = "llama.cpp";
       context = 262144;
       kvCache = "q4_0";
       supports = {
@@ -52,13 +46,11 @@ let
         reasoning = true;
       };
     }
-
     {
       name = "Qwen4:35B";
-      roles = [ "thinking" ];
       repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF";
       quant = "IQ3_XXS";
-      qualifier = "citron";
+      engine = "citron";
       context = 262144;
       reasoningEffort = "high";
       supports = {
@@ -66,13 +58,11 @@ let
         reasoning = true;
       };
     }
-
     {
       name = "Qwen3.8:27B";
-      roles = [ "coding" ];
       repo = "unsloth/Qwen3.8-27B-GGUF";
       quant = "UD-Q4_K_XL";
-      qualifier = "llama.cpp";
+      engine = "llama.cpp";
       context = 196608;
       kvCache = "q4_0";
       supports = {
@@ -80,13 +70,11 @@ let
         reasoning = true;
       };
     }
-
     {
       name = "Qwen3:8B";
-      roles = [ "small" ];
       repo = "unsloth/Qwen3-8B-GGUF";
       quant = "Q4_K_M";
-      qualifier = "llama.cpp";
+      engine = "llama.cpp";
       context = 32768;
       supports = {
         tools = true;
@@ -101,32 +89,14 @@ let
     {
       name,
       quant,
-      qualifier,
+      engine,
       ...
     }:
     lib.concatStringsSep ":" [
       (lib.toLower name)
       (quantSlug quant)
-      (lib.toLower qualifier)
+      (lib.toLower engine)
     ];
-
-  displayName =
-    {
-      name,
-      roles,
-      quant,
-      qualifier,
-      ...
-    }:
-    "${name} (${
-      lib.concatStringsSep ", " (
-        roles
-        ++ [
-          quant
-          qualifier
-        ]
-      )
-    })";
 
   ids = map idFor profiles;
 
@@ -134,7 +104,7 @@ let
     map (profile: {
       name = idFor profile;
       value = profile // {
-        displayName = displayName profile;
+        displayName = "${profile.name} (${profile.quant}, ${profile.engine})";
       };
     }) profiles
   );

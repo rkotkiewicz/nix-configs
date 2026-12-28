@@ -19,7 +19,7 @@ let
     parallel = 1;
   };
 
-  models = lib.filterAttrs (_: meta: meta.qualifier == "llama.cpp") modelMeta;
+  models = lib.filterAttrs (_: model: model.engine == "llama.cpp") modelMeta;
 in
 lib.mapAttrs (
   _name: meta:
