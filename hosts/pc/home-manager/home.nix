@@ -61,7 +61,9 @@
     kdePackages.powerdevil
     tlrc
     p7zip
-    deluge
+    # Temporarily disabled: deluge has pname "deluge-gtk" but metadata name
+    # "deluge", failing pythonMetadataCheckPhase; re-enable after nixpkgs update.
+    # deluge
     comma
     easyeffects
     solo2-cli
