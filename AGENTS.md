@@ -16,8 +16,10 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 
 - `pc` — x86_64 desktop (`hosts/pc`), NixOS + Home Manager (`hosts/pc/home-manager`).
 - `malina` — aarch64 Raspberry Pi 3 server (`hosts/malina`), no Home Manager.
-- `flake.nix` imports only `./hosts/<host>`; each host's `default.nix` pulls in its feature modules. `common/` is shared by both hosts (locale, sops, monitoring).
-- New service = new `hosts/<host>/*.nix` file (or `common/*.nix` if shared by both hosts) plus an import in the target host's `default.nix`.
+- `flake.nix` imports only `./hosts/<host>`; each host's `default.nix` pulls in its feature modules or feature areas. A feature area (e.g. `hosts/pc/ai/`) has its own `default.nix` and imports its submodules. `common/` is shared by both hosts (locale, sops, monitoring).
+- New service:
+  - single-file service: create `hosts/<host>/<service>.nix` (or `common/<service>.nix` if shared) and import it in the parent's `default.nix`;
+  - multi-file service or feature area: create `hosts/<host>[/<area>]/<service>/default.nix` with internal files imported only by that `default.nix`, and import the folder in the parent's `default.nix`.
 
 ## Commands
 
@@ -41,7 +43,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 
 - Structure: organize by domain/feature first; split by technical concern only at the leaf module folder (data, validation rules, transformations). Do not mirror technical layers across the whole tree.
 - YAGNI: no generic engines, frameworks, or hooks for hypothetical future callers. Abstract on the second real use; prefer deleting code over generalizing it.
-- KISS: the simplest explicit solution that reads top-to-bottom. Direct data flow over clever indirection.
+- KISS: the simplest explicit solution that reads top-to-bottom. Direct data flow over clever indirection. Do not add lookup or derivation machinery just to avoid a single readable literal value.
 - Single Responsibility: one reason to change per file/function. Keep raw data, validation rules, and transformations separate; name files by role (nouns) and functions by action (verbs).
 - Dependency Inversion: depend on public interfaces, not internals. A module folder's public entry point is `default.nix`; consumers import only that entry point and pass dependencies explicitly (e.g. `{ inherit lib; }`). If a folder exposes a single thing, `default.nix` should be that thing directly; add a wrapper exporting named operations only when the folder exposes two or more public things.
 - Libraries: allowed for real reuse, but each must do one thing well with a narrow, deliberate API. Extract one on a concrete second consumer or a well-defined standalone concern; do not pile speculative options onto it.
