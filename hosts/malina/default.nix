@@ -19,7 +19,6 @@ in
 
     ./home-assistant.nix
     ./monitoring.nix
-    ./uptime-kuma.nix
     ./zigbee2mqtt.nix
     ./matter.nix
     ./mosquitto.nix
