@@ -6,8 +6,8 @@
 }:
 let
   modelMeta = import ../models { inherit lib; };
-  llamaModels = import ../llama-cpp/models.nix { inherit pkgs lib config; };
-  citronModels = import ../citron/models.nix { inherit pkgs lib config; };
+  llamaModels = import ../llama-cpp { inherit pkgs lib config; };
+  citronModels = import ../citron { inherit pkgs lib; };
   commands = llamaModels // citronModels;
 
   mkModel = cmd: meta: {
