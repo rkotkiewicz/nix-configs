@@ -16,11 +16,8 @@ in
     hardwareModules.raspberry-pi-3
     sopsModules.sops
 
-    ./home-assistant.nix
+    ./smart-home
     ./monitoring
-    ./zigbee2mqtt.nix
-    ./matter.nix
-    ./mosquitto.nix
     ./podman.nix
     ./avahi.nix
     ./gc.nix
