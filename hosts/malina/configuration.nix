@@ -39,6 +39,10 @@
   };
   boot.kernelPackages = pkgs.linuxPackages_6_12;
 
+  # Hardware watchdog: auto-reboot on system hang; 60s tolerates transient
+  # load spikes (e.g. deploy I/O) without false reboots.
+  systemd.settings.Manager.RuntimeWatchdogSec = "60s";
+
   hardware.enableRedistributableFirmware = true;
 
   networking.hostName = "malina";
