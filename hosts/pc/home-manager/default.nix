@@ -37,7 +37,7 @@
     smplayer
     mpv
     zoom-us
-    libreoffice
+    libreoffice-qt
     lutris
     faugus-launcher
     fastfetch
@@ -61,15 +61,11 @@
     kdePackages.powerdevil
     tlrc
     p7zip
-    # Temporarily disabled: deluge has pname "deluge-gtk" but metadata name
-    # "deluge", failing pythonMetadataCheckPhase; re-enable after nixpkgs update.
-    # deluge
+    deluge
     comma
     easyeffects
     solo2-cli
-    # Temporarily disabled: platformio-core pins marshmallow 3.26.1, which
-    # needs flit_core<4 while nixpkgs has 4.2.0; re-enable after nixpkgs update.
-    # esphome
+    esphome
     go-hass-agent
     claude-code
     lmstudio

@@ -3,7 +3,7 @@
     ./llama-swap
     ./litellm
     ./ai-bench
-    #    ./karakeep
+    ./karakeep
     #    ./comfyui
   ];
 }
