@@ -8,6 +8,24 @@
 }:
 
 {
+  nixpkgs.overlays = [
+    # Temporary: apply the upstream dependency-relax fixes for yeelight
+    # (flit_core<4 vs 4.2.0) and python-roborock (pycryptodome~=3.18 vs 4.6.0)
+    # until nixos-unstable syncs them from master.
+    (_: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (_: pythonPrev: {
+          yeelight = pythonPrev.yeelight.overridePythonAttrs (_: {
+            pythonRelaxBuildSystem = [ "flit-core" ];
+          });
+          python-roborock = pythonPrev.python-roborock.overridePythonAttrs (old: {
+            pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "pycryptodome" ];
+          });
+        })
+      ];
+    })
+  ];
+
   boot.loader.generic-extlinux-compatible.enable = true;
   powerManagement.cpuFreqGovernor = "performance";
 
