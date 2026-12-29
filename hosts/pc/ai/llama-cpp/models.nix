@@ -9,7 +9,7 @@ let
   cmdLib = import ../cmd-lib.nix { inherit lib; };
   llama-cpp = import ./default.nix { inherit pkgs lib config; };
   llama-server = lib.getExe' llama-cpp "llama-server";
-  modelMeta = import ../model-meta.nix { inherit lib; };
+  modelMeta = import ../models { inherit lib; };
 
   # Repository defaults applied to all models unless explicitly overridden.
   defaultArgs = {

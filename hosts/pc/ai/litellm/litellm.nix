@@ -3,7 +3,7 @@
   ...
 }:
 let
-  modelMeta = import ../model-meta.nix { inherit lib; };
+  modelMeta = import ../models { inherit lib; };
 
   mkDeployment =
     id: meta:

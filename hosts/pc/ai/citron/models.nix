@@ -9,7 +9,7 @@ let
   cmdLib = import ../cmd-lib.nix { inherit lib; };
   citronPkg = import ./default.nix { inherit pkgs lib config; };
   citronExe = lib.getExe citronPkg;
-  modelMeta = import ../model-meta.nix { inherit lib; };
+  modelMeta = import ../models { inherit lib; };
 
   # Citron locates shard 2 by its numbered name; the HF file is the n-gram table.
   fileRenames = {

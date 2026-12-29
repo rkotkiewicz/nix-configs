@@ -1,6 +1,6 @@
 { pkgs, lib, ... }:
 let
-  modelMeta = import ../ai/model-meta.nix { inherit lib; };
+  modelMeta = import ../ai/models { inherit lib; };
 in
 {
   programs.opencode = {
