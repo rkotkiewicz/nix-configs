@@ -6,6 +6,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 
 - Never run `git commit` without asking the user first.
 - Never run `nix flake update` without asking first.
+- Never edit or overwrite `flake.lock` by hand; update it only with `nix flake update` (or `nix flake update --commit-lock-file`).
 - `git add` new files before evaluating; the flake doesn't see untracked files.
 - After changes, run `nix flake check --no-build --all-systems` and report the result.
 - Don't build malina locally (aarch64 through emulation); eval or `--dry-run` is enough.
@@ -27,7 +28,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 - Deploy malina (deploy-rs over SSH, activates as root): `deploy .#malina`.
 - Eval both hosts and deploy checks without building: `nix flake check --no-build --all-systems` (plain `--no-build` skips aarch64 deploy checks).
 - Formatting: `nix fmt`. Pre-commit hook (nixfmt + deadnix) lives in `.githooks`; enable once per clone with `git config core.hooksPath .githooks`.
-- Update inputs: `nix flake update --commit-lock-file` (its own `flake.lock: Update` commit).
+- Update inputs: `nix flake update`; validate and commit `flake.lock` together with any related config/TODO fixes (use `--commit-lock-file` only for an isolated lock-only update).
 
 ## Gotchas
 
