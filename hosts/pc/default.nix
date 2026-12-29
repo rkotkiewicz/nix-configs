@@ -27,7 +27,7 @@ in
     ../../common/locale.nix
     ../../common/nix.nix
     ../../common/sops.nix
-    ../../common/monitoring.nix
+    ../../common/monitoring
 
     hardwareModules.common-pc
     hardwareModules.common-pc-ssd
