@@ -26,6 +26,9 @@
         baudrate = 115200;
         adapter = "ember";
       };
+      advanced = {
+        log_level = "warning";
+      };
     };
   };
 

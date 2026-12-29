@@ -7,6 +7,12 @@
 
   services.mosquitto = {
     enable = true;
+    # mosquitto's log_type is not hierarchical: each entry adds one type.
+    # "warning" alone would drop errors; keep error+warning.
+    logType = [
+      "error"
+      "warning"
+    ];
     listeners = [
       {
         port = 1883;

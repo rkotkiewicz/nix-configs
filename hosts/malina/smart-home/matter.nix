@@ -31,6 +31,7 @@
     environment = {
       PRIMARY_INTERFACE = "eth0";
       LISTEN_ADDRESS = "127.0.0.1";
+      LOG_LEVEL = "warning";
     };
   };
 }
