@@ -19,7 +19,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 - `flake.nix` imports only `./hosts/<host>`; each host's `default.nix` pulls in its feature modules or feature areas. A feature area (e.g. `hosts/pc/ai/`) has its own `default.nix` and imports its submodules. `common/` is shared by both hosts (locale, sops, monitoring).
 - New service:
   - single-file service: create `hosts/<host>/<service>.nix` (or `common/<service>.nix` if shared) and import it in the parent's `default.nix`;
-  - multi-file service or feature area: create `hosts/<host>[/<area>]/<service>/default.nix` with internal files imported only by that `default.nix`, and import the folder in the parent's `default.nix`.
+  - multi-file service or feature area: create `hosts/<host>[/<area>]/<service>/default.nix` (or `common/<service>/default.nix` if shared) with internal files imported only by that `default.nix`, and import the folder in the parent's `default.nix`.
 
 ## Commands
 
