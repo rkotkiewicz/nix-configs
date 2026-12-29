@@ -17,7 +17,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 
 - `pc` — x86_64 desktop (`hosts/pc`), NixOS + Home Manager (`hosts/pc/home-manager`).
 - `malina` — aarch64 Raspberry Pi 3 server (`hosts/malina`), no Home Manager.
-- `flake.nix` imports only `./hosts/<host>`; each host's `default.nix` pulls in its feature modules or feature areas. A feature area (e.g. `hosts/pc/ai/`) has its own `default.nix` and imports its submodules. `common/` is shared by both hosts (locale, sops, monitoring).
+- `flake.nix` imports only `./hosts/<host>`; each host's `default.nix` pulls in its feature modules or feature areas. A feature area (e.g. `hosts/pc/ai/`) has its own `default.nix` and imports its submodules. `common/` is shared by both hosts (locale, sops, monitoring). Put a module in `common/` only when both hosts genuinely need it; a module used by one host lives in `hosts/<host>/`.
 - New service:
   - single-file service: create `hosts/<host>/<service>.nix` (or `common/<service>.nix` if shared) and import it in the parent's `default.nix`;
   - multi-file service or feature area: create `hosts/<host>[/<area>]/<service>/default.nix` (or `common/<service>/default.nix` if shared) with internal files imported only by that `default.nix`, and import the folder in the parent's `default.nix`.

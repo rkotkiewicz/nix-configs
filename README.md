@@ -13,4 +13,4 @@ Declarative NixOS and Home Manager configuration managed via Nix Flakes for two 
 
 - **[BUILD.md](./BUILD.md)** — Build, deployment, and testing commands.
 - **[AGENTS.md](./AGENTS.md)** — Architectural guidelines and instructions for AI assistants.
-- **[TODO.md](./TODO.md)** — Temporary workarounds to revert after nixpkgs updates.
+- **[TODO.md](./TODO.md)** — Task list: things to do, removed once done.

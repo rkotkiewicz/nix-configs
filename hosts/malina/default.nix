@@ -24,7 +24,8 @@ in
     ./podman.nix
     ./avahi.nix
     ./gc.nix
-    ../../common/smart.nix
+    # smartd needs SMART-capable disks; malina has none (exit status 17).
+    # ../../common/smart.nix
 
     ./disable-docs.nix
   ];
