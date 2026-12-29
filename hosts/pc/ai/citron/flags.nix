@@ -4,6 +4,11 @@ let
   inherit (cmdLib) num;
 
   renderGroup = {
+    engine = v: [
+      "--engine"
+      v
+    ];
+
     contextSize = v: [
       "--context-size"
       (num v)
@@ -18,6 +23,16 @@ let
       "--model-id"
       v
     ];
+
+    draft = v: [
+      "--draft"
+      v
+    ];
+
+    mmproj = v: [
+      "--mmproj"
+      v
+    ];
   };
 
   argsToFlags =
@@ -25,7 +40,7 @@ let
     lib.concatMap (
       group:
       if !(builtins.hasAttr group renderGroup) then
-        throw "citron: unknown argument group '${group}'"
+        throw "citri: unknown argument group '${group}'"
       else
         renderGroup.${group} args.${group}
     ) (builtins.attrNames args);

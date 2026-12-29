@@ -64,12 +64,7 @@ print SRI; copy `hash` from their JSON output verbatim.
 
 File: `hosts/pc/ai/citron/package.nix`
 
-Frozen at rev `4c3325f4d340afb235dcd2149c364047f129916f` (including its
-`qwen4-langfix` submodule). Upstream `kazuho/citron` was split into Citri
-(`kazuho/citri` core gem + `kazuho/citri-qwen4-rx7900xtx` engine) on
-2026-12-21, but the Nix package still assumes the old standalone layout, so
-newer commits fail to build. Do not update this target; report that it is
-intentionally frozen until the package is migrated to Citri.
+Pins both `kazuho/citri` core runtime and `kazuho/citri-qwen4-rx7900xtx` engine source revs and SRI hashes, plus pinned drafter and vision projector weights. Update when tracking upstream Citri releases or bugfixes.
 
 ### llama-cpp
 

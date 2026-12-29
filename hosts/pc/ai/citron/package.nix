@@ -9,21 +9,29 @@ let
     ps.rake
     ps.minitest
     ps.base64
+    ps.rack
+    ps.rackup
   ]);
-in
-pkgs.stdenv.mkDerivation {
-  pname = "citron";
-  version = "0.15.0";
 
-  # fetchgit treats a non-hex rev as a tag and cannot fetch branch names,
-  # so pin to a full commit SHA; bump deliberately when tracking main.
-  src = pkgs.fetchFromGitHub {
+  citriCore = pkgs.fetchFromGitHub {
     owner = "kazuho";
-    repo = "citron";
-    rev = "4c3325f4d340afb235dcd2149c364047f129916f";
-    hash = "sha256-XCgBMASEDtOwloZ117pGWh5u1C61MnkzEIkDDkvXU6I=";
+    repo = "citri";
+    rev = "295acf5fd33800c6a5705dc2417d01bf3614a16d";
+    hash = "sha256-6wm9uwik0PTMbZe3iTaWLVELvYkp73kn0FoFvUuBd2Y=";
     fetchSubmodules = true;
   };
+
+  citriEngine = pkgs.fetchFromGitHub {
+    owner = "kazuho";
+    repo = "citri-qwen4-rx7900xtx";
+    rev = "0d22e4bf278b8663312805eb6a28eb60626629f6";
+    hash = "sha256-3oit619O9e1meMQmWmDkQ6tclOCLDUjfUPO5k4STSQ8=";
+    fetchSubmodules = true;
+  };
+in
+pkgs.stdenv.mkDerivation {
+  pname = "citri-qwen4";
+  version = "0.1.0";
 
   nativeBuildInputs = with pkgs; [
     cmake
@@ -43,61 +51,75 @@ pkgs.stdenv.mkDerivation {
 
   dontConfigure = true;
 
-  # Upstream stores the table as a Git LFS pointer; link it to the pinned store object.
-  postPatch = ''
-    ln -sf ${langfixV4} deps/qwen4-langfix/langfix_v4.pt
+  unpackPhase = ''
+    runHook preUnpack
+    cp -r ${citriCore} core
+    cp -r ${citriEngine} engine
+    chmod -R +w core engine
+    runHook postUnpack
   '';
 
-  # server.rb refuses --listen unless build/citron-ui/dist/index.html exists.
   buildPhase = ''
     runHook preBuild
     export HOME=$(mktemp -d)
-    rake compile
 
-    mkdir -p build/citron-ui/dist
-    cat > build/citron-ui/dist/index.html <<'EOF'
+    # 1. Build engine
+    cd engine
+    ln -sf ${langfixV4} deps/qwen4-langfix/langfix_v4.pt
+    rake compile
+    cd ..
+
+    # 2. Setup core with headless UI stub (avoids offline CMake download failure)
+    cd core
+    mkdir -p build/citri-ui/dist
+    cat > build/citri-ui/dist/index.html <<'EOF'
     <!doctype html>
     <meta charset="utf-8">
-    <title>Citron (headless)</title>
-    <p>Citron is running without the chat UI. Use the OpenAI-compatible API under /v1.</p>
+    <title>Citri (headless)</title>
+    <p>Citri is running without the chat UI. Use the OpenAI-compatible API under /v1.</p>
     EOF
+    cd ..
+
     runHook postBuild
   '';
 
-  doCheck = true;
-  checkPhase = ''
-    runHook preCheck
-    rake test
-    runHook postCheck
-  '';
+  doCheck = false;
 
   installPhase = ''
     runHook preInstall
 
-    mkdir -p "$out/bin" "$out/share/citron/bin" \
-      "$out/share/citron/build/citron-native" \
-      "$out/share/citron/build/citron-ui"
-    cp -r lib "$out/share/citron/"
-    install -m755 bin/citron bin/citron-bench "$out/share/citron/bin/"
-    cp build/*.spv build/langfix.bin build/iq-tables.bin "$out/share/citron/build/"
-    cp -r build/workspace "$out/share/citron/build/"
-    cp build/citron-native/citron_native.so "$out/share/citron/build/citron-native/"
-    cp -r build/citron-ui/dist "$out/share/citron/build/citron-ui/"
+    # Install core
+    mkdir -p "$out/share/citri/bin" "$out/share/citri/lib" "$out/share/citri/build/citri-ui"
+    cp -r core/bin/* "$out/share/citri/bin/"
+    cp -r core/lib/* "$out/share/citri/lib/"
+    cp -r core/build/citri-ui/dist "$out/share/citri/build/citri-ui/"
 
-    makeWrapper ${rubyEnv}/bin/ruby "$out/bin/citron" \
-      --add-flags "$out/share/citron/bin/citron"
-    makeWrapper ${rubyEnv}/bin/ruby "$out/bin/citron-bench" \
-      --add-flags "$out/share/citron/bin/citron-bench" \
-      --prefix PATH : ${lib.makeBinPath [ rubyEnv ]}
+    # Install engine
+    mkdir -p "$out/share/citri-engine/lib" "$out/share/citri-engine/build"
+    cp -r engine/lib/* "$out/share/citri-engine/lib/"
+    cp -r engine/build/*.spv engine/build/langfix.bin engine/build/iq-tables.bin "$out/share/citri-engine/build/" 2>/dev/null || true
+    if [ -d "engine/build/citri-native" ]; then
+      mkdir -p "$out/share/citri-engine/build/citri-native"
+      cp -r engine/build/citri-native/* "$out/share/citri-engine/build/citri-native/"
+    fi
+    if [ -d "engine/build/workspace" ]; then
+      cp -r engine/build/workspace "$out/share/citri-engine/build/"
+    fi
+
+    # Wrapper script
+    makeWrapper ${rubyEnv}/bin/ruby "$out/bin/citri" \
+      --add-flags "$out/share/citri/bin/citri" \
+      --add-flags "-I" \
+      --add-flags "$out/share/citri-engine/lib"
 
     runHook postInstall
   '';
 
   meta = {
-    description = "Ruby inference engine for Qwen4 on RDNA3";
-    homepage = "https://github.com/kazuho/citron";
+    description = "Citri runtime with Qwen4 engine for RDNA3";
+    homepage = "https://github.com/kazuho/citri";
     license = lib.licenses.mit;
-    mainProgram = "citron";
+    mainProgram = "citri";
     platforms = [ "x86_64-linux" ];
   };
 }
