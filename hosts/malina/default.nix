@@ -12,13 +12,12 @@ in
     ../../common/locale.nix
     ../../common/nix.nix
     ../../common/sops.nix
-    ../../common/monitoring
 
     hardwareModules.raspberry-pi-3
     sopsModules.sops
 
     ./home-assistant.nix
-    ./monitoring.nix
+    ./monitoring
     ./zigbee2mqtt.nix
     ./matter.nix
     ./mosquitto.nix

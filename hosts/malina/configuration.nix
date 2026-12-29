@@ -59,7 +59,7 @@
     services.sudo.rssh = true;
   };
 
-  # monitoring.nix uses firewall.extraInputRules, which requires the nftables backend.
+  # firewall.extraInputRules requires the nftables backend.
   networking.nftables.enable = true;
 
   networking.firewall.allowedTCPPorts = [
@@ -68,6 +68,11 @@
     8081
     1883
   ];
+
+  # Allow monitoring access only from the PC.
+  networking.firewall.extraInputRules = ''
+    ip saddr 192.168.2.183 tcp dport { 3100, 9090, 9100 } accept
+  '';
 
   users.users.nixos = {
     isNormalUser = true;
