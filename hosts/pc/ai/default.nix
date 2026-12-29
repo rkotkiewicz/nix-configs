@@ -4,6 +4,6 @@
     ./litellm
     ./ai-bench
     ./karakeep
-    #    ./comfyui
+    #    ./comfyui  # disabled on purpose; see TODO.md
   ];
 }

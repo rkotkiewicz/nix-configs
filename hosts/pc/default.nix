@@ -10,13 +10,13 @@ in
     ./hardware-configuration.nix
     ./user.nix
     ./file-systems.nix
-    #      ./btrbk.nix
+    #      ./btrbk.nix  # disabled on purpose; see TODO.md
     ./sound.nix
     ./shell.nix
     ./display-server.nix
     ./sshd.nix
     ./solokey2.nix
-    #      ./ups.nix
+    #      ./ups.nix  # disabled on purpose; see TODO.md
     ./direnv.nix
     ../../common/smart.nix
     ./ai
