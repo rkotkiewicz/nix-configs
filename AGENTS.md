@@ -6,10 +6,12 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 
 - Never run `git commit` without asking the user first.
 - Never run `nix flake update` without asking first.
+- Never run `nh os switch`, `nixos-rebuild boot`, or `deploy`; activation always belongs to the user.
 - Never edit or overwrite `flake.lock` by hand; update it only with `nix flake update` (or `nix flake update --commit-lock-file`).
 - `git add` new files before evaluating; the flake doesn't see untracked files.
 - After changes, run `nix flake check --no-build --all-systems` and report the result.
 - Don't build malina locally (aarch64 through emulation); eval or `--dry-run` is enough.
+- You may run builds, but only time-boxed to 1 minute with automatic kill (e.g. `timeout -k 5 60 <build>`); if it doesn't finish, kill the whole process tree and hand the command to the user.
 - Never run `sops -d`; only declare `sops.secrets.<name>` in the consuming module.
 - No hacks: never write code that works but bypasses standards. Follow the best Nix and NixOS standards everywhere.
 
