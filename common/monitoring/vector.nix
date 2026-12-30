@@ -54,6 +54,15 @@
               .level = if l == "warn" { "warning" } else { l }
               .message = string!(p.msg)
             }
+          } else if .unit == "prometheus-blackbox-exporter.service" {
+            # Blackbox logs level=ERROR to stderr without a syslog priority, so
+            # journald marks it info; read the embedded level but keep the full
+            # message so the failing target stays visible.
+            p = parse_logfmt(.message) ?? {}
+            if is_string(p.level) {
+              l = downcase(string!(p.level))
+              .level = if l == "warn" { "warning" } else { l }
+            }
           }
 
           .message = redact(string!(.message), filters: [
