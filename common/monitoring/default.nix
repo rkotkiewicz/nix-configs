@@ -3,7 +3,7 @@
   imports = [
     ./loki.nix
     ./vector.nix
-    ./prometheus.nix
+    ./node-exporter.nix
   ];
 
   options.monitoring = {

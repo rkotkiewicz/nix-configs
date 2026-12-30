@@ -2,7 +2,7 @@
   imports = [
     ../../../common/monitoring
     ./loki.nix
-    ./prometheus.nix
+    ./victoriametrics.nix
     ./vector.nix
     ./blackbox.nix
     ./process-exporter.nix

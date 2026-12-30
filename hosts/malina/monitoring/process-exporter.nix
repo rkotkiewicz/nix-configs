@@ -3,7 +3,7 @@
 {
   services.prometheus.exporters.process = {
     enable = true;
-    # Only the local Prometheus scrapes it.
+    # Only the local VictoriaMetrics scrapes it.
     listenAddress = "127.0.0.1";
     settings.process_names = [
       {
@@ -29,8 +29,8 @@
         cmdline = [ "blackbox_exporter" ];
       }
       {
-        name = "prometheus";
-        cmdline = [ "bin/prometheus" ];
+        name = "victoriametrics";
+        cmdline = [ "bin/victoria-metrics" ];
       }
       {
         name = "node-exporter";
@@ -48,15 +48,4 @@
   };
 
   systemd.services.prometheus-process-exporter.serviceConfig.MemoryMax = "64M";
-
-  services.prometheus.scrapeConfigs = [
-    {
-      job_name = "process-exporter";
-      static_configs = [
-        {
-          targets = [ "127.0.0.1:9256" ];
-        }
-      ];
-    }
-  ];
 }

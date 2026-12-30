@@ -16,11 +16,11 @@
       url = "http://127.0.0.1:3100";
     }
     {
-      name = "Malina Prometheus (Pi 3)";
+      name = "Malina VictoriaMetrics (Pi 3)";
       type = "prometheus";
       uid = "malina-prometheus";
       access = "proxy";
-      url = "http://malina:9090";
+      url = "http://malina:8428";
     }
     {
       name = "Malina Loki (Pi 3)";
