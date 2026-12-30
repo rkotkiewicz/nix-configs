@@ -5,5 +5,6 @@
     ./prometheus.nix
     ./vector.nix
     ./blackbox.nix
+    ./process-exporter.nix
   ];
 }
