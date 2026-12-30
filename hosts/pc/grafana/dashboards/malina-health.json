@@ -1,0 +1,431 @@
+{
+  "uid": "malina-health",
+  "title": "Malina Health",
+  "tags": [
+    "malina"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "table",
+      "title": "Targets",
+      "description": "Blackbox probes and Prometheus scrape targets.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "malina-prometheus"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "label_replace(probe_success == 1, \"status_badge\", \"<span style=\\\"display:inline-block;padding:2px 10px;border-radius:999px;background-color:#37872D;color:#fff;font-weight:500\\\">up</span>\", \"instance\", \".*\") or label_replace(probe_success == 0, \"status_badge\", \"<span style=\\\"display:inline-block;padding:2px 10px;border-radius:999px;background-color:#C4162A;color:#fff;font-weight:500\\\">down</span>\", \"instance\", \".*\") or label_replace(up{job!~\"blackbox-.*\"} == 1, \"status_badge\", \"<span style=\\\"display:inline-block;padding:2px 10px;border-radius:999px;background-color:#37872D;color:#fff;font-weight:500\\\">up</span>\", \"instance\", \".*\") or label_replace(up{job!~\"blackbox-.*\"} == 0, \"status_badge\", \"<span style=\\\"display:inline-block;padding:2px 10px;border-radius:999px;background-color:#C4162A;color:#fff;font-weight:500\\\">down</span>\", \"instance\", \".*\")",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "targetField": "Value",
+                "destinationType": "string"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "template",
+            "template": {
+              "template": "<table style=\"border-collapse:collapse\"><tr><td style=\"padding:6px 12px 6px 0\"><strong>Target</strong></td><td style=\"padding:6px 0\">${__data.fields.instance}</td></tr><tr><td style=\"padding:6px 12px 6px 0\"><strong>Status</strong></td><td style=\"padding:6px 0\">${__data.fields.status_badge}</td></tr><tr><td style=\"padding:6px 12px 6px 0\"><strong>Metric</strong></td><td style=\"padding:6px 0\"><code>${__data.fields.__name__}</code></td></tr><tr><td style=\"padding:6px 12px 6px 0\"><strong>Job</strong></td><td style=\"padding:6px 0\"><code>${__data.fields.job}</code></td></tr><tr><td style=\"padding:6px 12px 6px 0\"><strong>Time</strong></td><td style=\"padding:6px 0\">${__data.fields.Time}</td></tr><tr><td style=\"padding:6px 12px 6px 0\"><strong>Value</strong></td><td style=\"padding:6px 0\">${__data.fields.Value}</td></tr></table>"
+            },
+            "alias": "Details"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "template",
+            "template": {
+              "template": "{\"justifySelf\":\"center\",\"alignSelf\":\"center\",\"width\":\"fit-content\",\"height\":\"30px\",\"minHeight\":\"0\",\"padding\":\"4px 14px\",\"margin\":\"0\",\"borderRadius\":\"999px\",\"fontWeight\":500,\"color\":\"#fff\"}"
+            },
+            "alias": "StatusStyle"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "status_badge": true
+            },
+            "renameByName": {
+              "job": "Job",
+              "instance": "Target",
+              "Value": "Status"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Status",
+                "desc": false
+              },
+              {
+                "field": "Target",
+                "desc": false
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Details"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom.viz",
+                "value": true
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "markdown"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 360
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "StatusStyle"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom.viz",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Target"
+            },
+            "properties": [
+              {
+                "id": "custom.tooltip.field",
+                "value": "Details"
+              },
+              {
+                "id": "custom.tooltip.placement",
+                "value": "right"
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              },
+              {
+                "id": "filterable",
+                "value": false
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Job"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 130
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              },
+              {
+                "id": "filterable",
+                "value": false
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "blackbox-http": {
+                        "text": "http"
+                      },
+                      "blackbox-tcp": {
+                        "text": "tcp"
+                      },
+                      "node_exporter": {
+                        "text": "scrape"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              },
+              {
+                "id": "filterable",
+                "value": false
+              },
+              {
+                "id": "custom.styleField",
+                "value": "StatusStyle"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "down",
+                        "color": "#C4162A"
+                      },
+                      "1": {
+                        "text": "up",
+                        "color": "#37872D"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "table",
+      "title": "Failed units",
+      "description": "Empty when healthy. Shows unit names in failed state.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "malina-prometheus"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 3,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "node_systemd_unit_state{state=\"failed\"} == 1",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "job": true,
+              "instance": true,
+              "__name__": true,
+              "Value": true,
+              "state": true
+            },
+            "renameByName": {
+              "name": "Unit"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "malina-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 7
+      },
+      "id": 4,
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 25,
+            "gradientMode": "opacity"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "used"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.gradientMode",
+                "value": "thresholds"
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "dashed"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 681574400
+                    },
+                    {
+                      "color": "red",
+                      "value": 838860800
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "total"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#999999"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes",
+          "legendFormat": "used"
+        },
+        {
+          "refId": "B",
+          "expr": "node_memory_MemTotal_bytes",
+          "legendFormat": "total"
+        }
+      ]
+    }
+  ]
+}

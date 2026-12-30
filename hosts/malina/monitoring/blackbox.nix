@@ -51,13 +51,14 @@ in
             "http://openwrt.lan/"
             "http://slzb-mr5u.lan/"
             "http://slzb-mr5u.lan:8080/node"
-            # shelly devices
-            "http://Shelly1MiniG4-206EF105E9B0.local/"
-            "http://Shelly1MiniG4-206EF105E564.local/"
-            "http://Shelly1MiniG4-98A316798F04.local/"
-            "http://Shelly1MiniG4-98A3166CA5A0.local/"
-            "http://Shelly1MiniG4-98A3166DC1EC.local/"
-            "http://Shelly1PMMiniG4-E4B0636A4A6C.local/"
+            # Shelly probes disabled pending network refactoring; the devices
+            # do not answer HTTP probes. See TODO.md.
+            # "http://Shelly1MiniG4-206EF105E9B0.local/"
+            # "http://Shelly1MiniG4-206EF105E564.local/"
+            # "http://Shelly1MiniG4-98A316798F04.local/"
+            # "http://Shelly1MiniG4-98A3166CA5A0.local/"
+            # "http://Shelly1MiniG4-98A3166DC1EC.local/"
+            # "http://Shelly1PMMiniG4-E4B0636A4A6C.local/"
           ];
         }
       ];

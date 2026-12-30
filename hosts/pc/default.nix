@@ -21,7 +21,7 @@ in
     ../../common/smart.nix
     ./ai
     ./monitoring.nix
-    ./grafana.nix
+    ./grafana
     ./gc.nix
 
     ../../common/locale.nix
