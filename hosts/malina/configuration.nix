@@ -27,6 +27,20 @@
   ];
 
   boot.loader.generic-extlinux-compatible.enable = true;
+
+  # Boot with the kernel's mainline DTB; the firmware's downstream Pi DTB
+  # advertises USB as brcm,bcm2708-usb, which the mainline dwc2 driver ignores.
+  boot.loader.generic-extlinux-compatible.useGenerationDeviceTree = true;
+
+  # uboot is opt-in (default off); the Pi firmware needs it to boot.
+  hardware.raspberry-pi.firmware = {
+    enable = true;
+    uboot.enable = true;
+  };
+
+  # Load UAS early in the initrd so USB storage enclosures are available.
+  boot.initrd.kernelModules = [ "uas" ];
+
   powerManagement.cpuFreqGovernor = "performance";
 
   boot.kernel.sysctl = {
@@ -100,6 +114,22 @@
     ];
   };
 
+  fileSystems."/boot/firmware" = {
+    device = "/dev/disk/by-label/FIRMWARE";
+    fsType = "vfat";
+    options = [ "nofail" ];
+  };
+
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-label/NIXOS_BOOT";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
+  fileSystems."/" = {
+    options = [ "noatime" ];
+  };
+
   swapDevices = [
     {
       device = "/swapfile";
@@ -113,5 +143,5 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "20.09"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 }
