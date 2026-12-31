@@ -11,6 +11,7 @@ let
     cp ${nodeExporterFull} $out/node-exporter-full.json
     cp ${./dashboards/loki-logs.json} $out/loki-logs.json
     cp ${./dashboards/malina-health.json} $out/malina-health.json
+    cp ${./dashboards/system.json} $out/system.json
   '';
 in
 {

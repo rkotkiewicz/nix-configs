@@ -1,0 +1,211 @@
+{
+  "uid": "pc-gpu",
+  "title": "PC System",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Utilization %",
+      "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "llamaswap_gpu_util_percent",
+          "legendFormat": "gpu",
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[2m])))",
+          "legendFormat": "cpu",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "VRAM",
+      "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "fieldConfig": {
+        "defaults": { "unit": "bytes" },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "total" },
+            "properties": [
+              {
+                "id": "custom.lineStyle",
+                "value": { "fill": "dash", "dash": [10, 10] }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "llamaswap_gpu_memory_used_bytes",
+          "legendFormat": "used",
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "llamaswap_gpu_memory_total_bytes",
+          "legendFormat": "total",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "RAM + swap",
+      "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "fieldConfig": {
+        "defaults": { "unit": "bytes" },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "ram total" },
+            "properties": [
+              {
+                "id": "custom.lineStyle",
+                "value": { "fill": "dash", "dash": [10, 10] }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes",
+          "legendFormat": "ram used",
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "node_memory_SwapTotal_bytes - node_memory_SwapFree_bytes",
+          "legendFormat": "swap used",
+          "refId": "B"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "node_memory_MemTotal_bytes",
+          "legendFormat": "ram total",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Temperatures",
+      "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "fieldConfig": {
+        "defaults": { "unit": "celsius" },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "llamaswap_gpu_temperature_celsius",
+          "legendFormat": "gpu",
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "llamaswap_gpu_vram_temperature_celsius",
+          "legendFormat": "vram",
+          "refId": "B"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "node_hwmon_temp_celsius{chip=\"pci0000:00_0000:00:18_3\",sensor=\"temp1\"}",
+          "legendFormat": "cpu",
+          "refId": "C"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "node_hwmon_temp_celsius{chip=\"i2c_10_10_0051\",sensor=\"temp1\"}",
+          "legendFormat": "dimm1",
+          "refId": "D"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "node_hwmon_temp_celsius{chip=\"i2c_10_10_0053\",sensor=\"temp1\"}",
+          "legendFormat": "dimm2",
+          "refId": "E"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "GPU Power",
+      "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "fieldConfig": {
+        "defaults": { "unit": "watt" },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "limit" },
+            "properties": [
+              {
+                "id": "custom.lineStyle",
+                "value": { "fill": "dash", "dash": [10, 10] }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "llamaswap_gpu_power_draw_watts",
+          "legendFormat": "draw",
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "pc-prometheus" },
+          "expr": "llamaswap_gpu_power_limit_watts",
+          "legendFormat": "limit",
+          "refId": "B"
+        }
+      ]
+    }
+  ]
+}

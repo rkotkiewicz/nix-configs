@@ -14,6 +14,21 @@
           { targets = [ "localhost:9100" ]; }
         ];
       }
+      {
+        # llama-swap exposes GPU telemetry; keep only those, since its
+        # CPU/memory series would duplicate node_exporter under new names.
+        job_name = "llama-swap";
+        static_configs = [
+          { targets = [ "localhost:9292" ]; }
+        ];
+        metric_relabel_configs = [
+          {
+            source_labels = [ "__name__" ];
+            regex = "llamaswap_gpu_.*";
+            action = "keep";
+          }
+        ];
+      }
     ];
     exporters.node.listenAddress = "127.0.0.1";
   };
