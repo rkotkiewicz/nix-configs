@@ -4,11 +4,17 @@
     repo = "unsloth/Qwen4-35B-A3B-GGUF";
     quant = "UD-IQ4_XS";
     engine = "llama.cpp";
-    context = 32768;
-    kvCache = "q8_0";
+    context = 65536;
+    kvCache = "q4_0";
     speculative = {
       type = "draft-mtp";
-      draftNMax = 2;
+      draftNMax = 3;
+    };
+    sampling = {
+      temp = 1.0;
+      topP = 0.95;
+      topK = 20;
+      minP = 0.0;
     };
     supports = {
       tools = true;
@@ -24,7 +30,13 @@
     kvCache = "q4_0";
     speculative = {
       type = "draft-mtp";
-      draftNMax = 2;
+      draftNMax = 3;
+    };
+    sampling = {
+      temp = 1.0;
+      topP = 0.95;
+      topK = 20;
+      minP = 0.0;
     };
     supports = {
       tools = true;
@@ -38,6 +50,12 @@
     engine = "llama.cpp";
     context = 262144;
     kvCache = "q4_0";
+    sampling = {
+      temp = 1.0;
+      topP = 0.95;
+      topK = 20;
+      minP = 0.0;
+    };
     supports = {
       tools = true;
       reasoning = true;
@@ -50,6 +68,8 @@
     engine = "citron";
     context = 262144;
     reasoningEffort = "high";
+    gpuSessions = 1;
+    langfix = true;
     supports = {
       tools = true;
       reasoning = true;
@@ -60,8 +80,14 @@
     repo = "unsloth/Qwen3.8-27B-GGUF";
     quant = "UD-Q4_K_XL";
     engine = "llama.cpp";
-    context = 196608;
+    context = 262144;
     kvCache = "q4_0";
+    sampling = {
+      temp = 1.0;
+      topP = 0.95;
+      topK = 20;
+      minP = 0.0;
+    };
     supports = {
       tools = true;
       reasoning = true;
@@ -73,6 +99,12 @@
     quant = "Q4_K_M";
     engine = "llama.cpp";
     context = 32768;
+    sampling = {
+      temp = 0.6;
+      topP = 0.95;
+      topK = 20;
+      minP = 0.0;
+    };
     supports = {
       tools = true;
       reasoning = true;

@@ -8,7 +8,10 @@ let
     "context"
     "kvCache"
     "speculative"
+    "sampling"
     "reasoningEffort"
+    "gpuSessions"
+    "langfix"
     "supports"
   ];
 
@@ -32,6 +35,13 @@ let
     "draftNMax"
   ];
 
+  knownSampling = [
+    "temp"
+    "topP"
+    "topK"
+    "minP"
+  ];
+
   fieldChecks = {
     name = builtins.isString;
     repo = builtins.isString;
@@ -45,6 +55,8 @@ let
     context = v: builtins.isInt v && v > 0;
     kvCache = builtins.isString;
     reasoningEffort = builtins.isString;
+    gpuSessions = v: builtins.isInt v && v > 0;
+    langfix = builtins.isBool;
     supports =
       v:
       builtins.isAttrs v
@@ -56,6 +68,11 @@ let
       && lib.subtractLists knownSpeculative (lib.attrNames v) == [ ]
       && builtins.isString (v.type or null)
       && builtins.isInt (v.draftNMax or null);
+    sampling =
+      v:
+      builtins.isAttrs v
+      && lib.subtractLists knownSampling (lib.attrNames v) == [ ]
+      && lib.all (k: builtins.isInt v.${k} || builtins.isFloat v.${k}) (lib.attrNames v);
   };
 
   validateProfile =

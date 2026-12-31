@@ -33,6 +33,13 @@ let
       "--mmproj"
       v
     ];
+
+    gpuSessions = v: [
+      "--gpu-sessions"
+      (num v)
+    ];
+
+    langfix = v: lib.optional v "--enable-langfix";
   };
 
   argsToFlags =

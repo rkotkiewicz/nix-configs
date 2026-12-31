@@ -29,7 +29,11 @@ in
 lib.mapAttrs (
   name: meta:
   let
-    modelWeights = weights.${meta.repo}.${meta.quant};
+    modelWeights =
+      if builtins.hasAttr meta.repo weights && builtins.hasAttr meta.quant weights.${meta.repo} then
+        weights.${meta.repo}.${meta.quant}
+      else
+        throw "citron: no weights for '${meta.repo}' / '${meta.quant}' (model '${name}'); add them to ai/weights.nix";
     renames = fileRenames.${name} or { };
     modelDir = pkgs.runCommand "citri-model-dir-${lib.replaceStrings [ ":" ] [ "-" ] name}" { } ''
       mkdir -p $out
@@ -54,6 +58,12 @@ lib.mapAttrs (
     }
     // lib.optionalAttrs (meta ? reasoningEffort) {
       reasoning = meta.reasoningEffort;
+    }
+    // lib.optionalAttrs (meta ? gpuSessions) {
+      gpuSessions = meta.gpuSessions;
+    }
+    // lib.optionalAttrs (meta ? langfix) {
+      langfix = meta.langfix;
     };
   in
   {

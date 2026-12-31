@@ -28,7 +28,7 @@ in
         };
       };
 
-      model = "litellm/qwen4:35b:ud_iq4_xs:llama.cpp";
+      model = "litellm/qwen4:35b:iq3_xxs:citron";
 
       policies = [
         {

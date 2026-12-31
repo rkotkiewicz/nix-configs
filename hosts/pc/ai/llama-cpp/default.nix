@@ -22,9 +22,13 @@ let
   models = lib.filterAttrs (_: model: model.engine == "llama.cpp") modelMeta;
 in
 lib.mapAttrs (
-  _name: meta:
+  name: meta:
   let
-    modelWeights = weights.${meta.repo}.${meta.quant};
+    modelWeights =
+      if builtins.hasAttr meta.repo weights && builtins.hasAttr meta.quant weights.${meta.repo} then
+        weights.${meta.repo}.${meta.quant}
+      else
+        throw "llama-cpp: no weights for '${meta.repo}' / '${meta.quant}' (model '${name}'); add them to ai/weights.nix";
     args =
       defaultArgs
       // {
@@ -37,6 +41,9 @@ lib.mapAttrs (
       }
       // lib.optionalAttrs (meta ? speculative) {
         inherit (meta) speculative;
+      }
+      // lib.optionalAttrs (meta ? sampling) {
+        inherit (meta) sampling;
       };
   in
   {
