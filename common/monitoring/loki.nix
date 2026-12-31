@@ -2,6 +2,7 @@
 {
   services.loki = {
     enable = true;
+    extraFlags = [ "-log.level=warn" ];
     configuration = {
       auth_enabled = false;
       server = {
