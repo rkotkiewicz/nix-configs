@@ -77,17 +77,34 @@ let
     };
   };
 in
-lib.mapAttrs (
-  repo:
-  { rev, variants }:
-  lib.mapAttrs (
-    _variant: files:
-    map (f: {
-      name = builtins.baseNameOf f.file;
-      src = fetchGguf {
-        inherit repo rev;
-        inherit (f) file hash;
-      };
-    }) files
-  ) variants
-) sources
+{
+  models = lib.mapAttrs (
+    repo:
+    { rev, variants }:
+    lib.mapAttrs (
+      _variant: files:
+      map (f: {
+        name = builtins.baseNameOf f.file;
+        src = fetchGguf {
+          inherit repo rev;
+          inherit (f) file hash;
+        };
+      }) files
+    ) variants
+  ) sources;
+
+  auxiliary = {
+    dflash2 = fetchGguf {
+      repo = "gufo-org/Qwen4-35B-A3B-DFlash2-GGUF";
+      rev = "main";
+      file = "Qwen4-35B-A3B-DFlash2-BF16.gguf";
+      hash = "sha256-8G7iiS+Pt8cSTrhIfBw2p3OdzkH7KVzG4p8/5JQbfVs=";
+    };
+    mmproj = fetchGguf {
+      repo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF";
+      rev = "38e9fe264223145a2c0b52e77d569da0a1161e9f";
+      file = "mmproj-Qwen4-35B-A3B-BF16.gguf";
+      hash = "sha256-k9JtsckF6n/gY1zYX/diLEd7lNxdb74/mSahStEj1po=";
+    };
+  };
+}

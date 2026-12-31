@@ -7,16 +7,6 @@ let
   citriExe = lib.getExe package;
   modelMeta = import ../models { inherit lib; };
 
-  dflash2Drafter = pkgs.fetchurl {
-    url = "https://huggingface.co/gufo-org/Qwen4-35B-A3B-DFlash2-GGUF/resolve/main/Qwen4-35B-A3B-DFlash2-BF16.gguf";
-    hash = "sha256-8G7iiS+Pt8cSTrhIfBw2p3OdzkH7KVzG4p8/5JQbfVs=";
-  };
-
-  mmproj = pkgs.fetchurl {
-    url = "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/38e9fe264223145a2c0b52e77d569da0a1161e9f/mmproj-Qwen4-35B-A3B-BF16.gguf";
-    hash = "sha256-k9JtsckF6n/gY1zYX/diLEd7lNxdb74/mSahStEj1po=";
-  };
-
   # Citri locates shard 2 by its numbered name; the HF file is the n-gram table.
   fileRenames = {
     "qwen4:35b:iq3_xxs:citron" = {
@@ -30,8 +20,10 @@ lib.mapAttrs (
   name: meta:
   let
     modelWeights =
-      if builtins.hasAttr meta.repo weights && builtins.hasAttr meta.quant weights.${meta.repo} then
-        weights.${meta.repo}.${meta.quant}
+      if
+        builtins.hasAttr meta.repo weights.models && builtins.hasAttr meta.quant weights.models.${meta.repo}
+      then
+        weights.models.${meta.repo}.${meta.quant}
       else
         throw "citron: no weights for '${meta.repo}' / '${meta.quant}' (model '${name}'); add them to ai/weights.nix";
     renames = fileRenames.${name} or { };
@@ -44,8 +36,8 @@ lib.mapAttrs (
         in
         "ln -s ${w.src} \"$out/${outName}\""
       ) modelWeights}
-      ln -s ${dflash2Drafter} "$out/dflash2.gguf"
-      ln -s ${mmproj} "$out/mmproj.gguf"
+      ln -s ${weights.auxiliary.dflash2} "$out/dflash2.gguf"
+      ln -s ${weights.auxiliary.mmproj} "$out/mmproj.gguf"
     '';
     mainFile = builtins.head modelWeights;
     modelFile = renames.${mainFile.name} or mainFile.name;

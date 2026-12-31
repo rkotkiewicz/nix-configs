@@ -25,8 +25,10 @@ lib.mapAttrs (
   name: meta:
   let
     modelWeights =
-      if builtins.hasAttr meta.repo weights && builtins.hasAttr meta.quant weights.${meta.repo} then
-        weights.${meta.repo}.${meta.quant}
+      if
+        builtins.hasAttr meta.repo weights.models && builtins.hasAttr meta.quant weights.models.${meta.repo}
+      then
+        weights.models.${meta.repo}.${meta.quant}
       else
         throw "llama-cpp: no weights for '${meta.repo}' / '${meta.quant}' (model '${name}'); add them to ai/weights.nix";
     args =
