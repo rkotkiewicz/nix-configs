@@ -53,7 +53,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 
 - Everything in the repo (comments, commit messages, docs, option descriptions) must be in English.
 - Do not add comments that merely restate the code; only comment on non-obvious intent, constraints, or workarounds.
-- Commit messages are short and lowercase (`add tools`, `fix formatting`).
+- Commits must be atomic (one logical change per commit); messages are short, lowercase, and explain the *why* rather than the *what* (`fix cache invalidation`).
 
 ## Docs
 
