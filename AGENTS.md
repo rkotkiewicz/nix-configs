@@ -5,6 +5,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 ## Rules
 
 - Never run `git commit` without asking the user first.
+- Never commit work in progress from the user or another session unless explicitly asked. A change that is a coherent whole with the agent's work (e.g. the user hand-editing the same weights the agent is working on) may be committed together with it as one atomic change.
 - Never run `nix flake update` without asking first.
 - Never run `nh os switch`, `nixos-rebuild boot`, or `deploy`; activation always belongs to the user.
 - Never edit or overwrite `flake.lock` by hand; update it only with `nix flake update` (or `nix flake update --commit-lock-file`).
