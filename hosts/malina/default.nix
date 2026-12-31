@@ -6,8 +6,7 @@ in
 {
   imports = [
     ./configuration.nix
-
-    ./hardware-configuration.nix
+    ./hardware
 
     ../../common/locale.nix
     ../../common/nix.nix
