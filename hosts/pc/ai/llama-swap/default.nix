@@ -50,4 +50,10 @@ in
       inherit models;
     };
   };
+
+  systemd.services.llama-swap = {
+    serviceConfig = {
+      Nice = 10;
+    };
+  };
 }
