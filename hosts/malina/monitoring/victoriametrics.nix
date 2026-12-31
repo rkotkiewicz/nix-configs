@@ -53,6 +53,7 @@ in
                 "http://openwrt.lan/"
                 "http://slzb-mr5u.lan/"
                 "http://slzb-mr5u.lan:8080/node"
+                "http://localhost:8080/"
               ];
             }
           ];
