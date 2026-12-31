@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted by nixfmt via OpenCode. Validate with evaluation, not guesswork.
+Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted by nixfmt via OpenCode. Verify with time-boxed builds; fall back to evaluation, not guesswork.
 
 ## Rules
 
@@ -12,9 +12,11 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 - `git add` new files before evaluating; the flake doesn't see untracked files.
 - After changes, run `nix flake check --no-build --all-systems` and report the result.
 - Don't build malina locally (aarch64 through emulation); eval or `--dry-run` is enough.
-- You may run builds, but only time-boxed to 1 minute with automatic kill (e.g. `timeout -k 5 60 <build>`); if it doesn't finish, kill the whole process tree and hand the command to the user.
+- Verification is a time-boxed build: `timeout -k 5 60 nh os build .#pc`. If it doesn't finish in 1 minute, kill the whole process tree and fall back to evaluation-only verification (`nix flake check --no-build --all-systems` plus targeted `nix eval`).
 - Never run `sops -d`; only declare `sops.secrets.<name>` in the consuming module.
 - No hacks: never write code that works but bypasses standards. Follow the best Nix and NixOS standards everywhere.
+- Never create services that run as root: systemd services default to root, so give each service an unprivileged identity (dedicated system user or `DynamicUser = true`) and grant only what it truly needs (`StateDirectory`, `CapabilityBoundingSet`, sandboxing) instead.
+- Before proposing a solution, surface prior art — how others solve the same problem (upstream docs/source, existing nixpkgs modules, community tools). The solution doesn't have to be identical to theirs; present the options and let the user choose.
 
 ## Layout
 
@@ -44,7 +46,7 @@ Flake-based NixOS config for two hosts. No CI; `.nix` files are auto-formatted b
 ## Design principles
 
 - Structure: organize by domain/feature first; split by technical concern only at the leaf module folder (data, validation rules, transformations). Do not mirror technical layers across the whole tree.
-- YAGNI: no generic engines, frameworks, or hooks for hypothetical future callers. Abstract on the second real use; prefer deleting code over generalizing it.
+- YAGNI: no generic engines, frameworks, or hooks for hypothetical future callers. Abstract on the second real use; prefer deleting code over generalizing it. YAGNI is not dogma: small additions worth testing are allowed.
 - KISS: the simplest explicit solution that reads top-to-bottom. Direct data flow over clever indirection. Do not add lookup or derivation machinery just to avoid a single readable literal value.
 - Single Responsibility: one reason to change per file/function. Keep raw data, validation rules, and transformations separate; name files by role (nouns) and functions by action (verbs).
 - Dependency Inversion: depend on public interfaces, not internals. A module folder's public entry point is `default.nix`; consumers import only that entry point and pass dependencies explicitly (e.g. `{ inherit lib; }`). If a folder exposes a single thing, `default.nix` should be that thing directly; add a wrapper exporting named operations only when the folder exposes two or more public things.

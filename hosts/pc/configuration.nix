@@ -86,10 +86,9 @@
   hardware.cpu.amd.updateMicrocode = true;
 
   virtualisation.docker.enable = true;
-  # Enable CUPS to print documents.
   services.printing = {
     enable = true;
-    drivers = [ pkgs.hplipWithPlugin ];
+    browsed.enable = false;
   };
 
   security.rtkit.enable = true;
