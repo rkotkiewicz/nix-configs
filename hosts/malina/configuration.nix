@@ -75,6 +75,7 @@
 
   environment.systemPackages = with pkgs; [
     git
+    libraspberrypi
     pam_ssh_agent_auth
     usbutils
   ];
