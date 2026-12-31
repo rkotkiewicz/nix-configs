@@ -14,6 +14,11 @@
 
   users.groups.matter = { };
 
+  # Create the data directory owned by the matter user before the container starts.
+  systemd.tmpfiles.rules = [
+    "d /var/lib/matter-server/data 0700 matter matter -"
+  ];
+
   virtualisation.oci-containers.containers.matter-server = {
     image = "ghcr.io/matter-js/matterjs-server:stable";
     labels = {
